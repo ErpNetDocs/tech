@@ -6,7 +6,7 @@
 
 Отчетният период се взема от SAF-T декларацията, а не от датата на създаване на декларацията или на XML файла.
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **AuditFileVersion** | **1.0.3**. |
 | **AuditFileCountry** | **BG**. |
@@ -50,7 +50,7 @@
 
 Ако SAF-T декларацията е за октомври 2026 г., а файлът е генериран на 5 ноември 2026 г., заглавната част съдържа следните стойности:
 
-| XML таг | Стойност |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Стойност</span> |
 | --- | --- |
 | **SelectionCriteria/SelectionStartDate** | **2026-10-01** |
 | **SelectionCriteria/SelectionEndDate** | **2026-10-31** |
@@ -62,7 +62,7 @@
 
 ### 2.1. Счетоводни сметки (**GeneralLedgerAccounts/Account**)
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **AccountID** | Код на SAF-T сметката от съответствието за синтетичната сметка в активния SAF-T профил. |
 | **AccountDescription** | Описание на счетоводната сметка. |
@@ -77,7 +77,7 @@
 
 ### 2.2. Клиенти и доставчици (**Customers/Customer**, **Suppliers/Supplier**)
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **CustomerID** / **SupplierID** | Идентификатор на субекта, формиран по правилата по-долу. |
 | **CompanyStructure/RegistrationNumber** | Регистрационен номер на фирмата или национален номер на физическото лице; ако липсва — **CustomerID** или **SupplierID**. |
@@ -97,7 +97,7 @@
 
 #### Формиране на **CustomerID** и **SupplierID**
 
-| Условие | Стойност |
+| <span style="font-size: 1.1em;">Условие</span> | <span style="font-size: 1.1em;">Стойност</span> |
 | --- | --- |
 | Попълнена е характеристиката **@Saft_PartyId** на субекта | Въведената стойност има предимство пред генерирането на идентификатор. |
 | Българска фирма с валиден регистрационен номер | **10** + регистрационен номер. |
@@ -114,7 +114,7 @@
 
 Включват се уникалните продукти от редовете на включените продажни и покупни фактури.
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **ProductCode** | **Product.PartNumber**. |
 | **Description** | **Product.ProductName**. |
@@ -125,7 +125,7 @@
 
 ### 2.4. Мерни единици (**UOMTable**)
 
-| XML таг или стойност | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг или стойност</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | Код на мерната единица в **UOMTableEntry** | Уникалните кодове от **UOMBase** и **UOMStandard** на включените продукти, взети от номенклатурния запис в SAF-T съответствието за мерни единици. |
 | **UOMTableEntry/Description** | **Name** от същия номенклатурен запис. |
@@ -134,7 +134,7 @@
 
 ### 2.5. Данъчни кодове (**TaxTable/TaxTableEntry**)
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **TaxType** | Типът данък от **TaxInformation** на включените счетоводни редове и редове на продажни и покупни фактури. |
 | **Description** | **Data3** от първия съответстващ запис за типа данък в номенклатурата **Saft_Tax_Codes**. |
@@ -143,7 +143,7 @@
 
 ## 3. Счетоводни записи (**AuditFile/GeneralLedgerEntries**)
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **NumberOfEntries** | Брой включени счетоводни транзакции. |
 | **TotalDebit** | Сума на дебитите на включените редове в базова валута. |
@@ -162,7 +162,7 @@
 
 Следващите пътища са относителни спрямо **Journal/Transaction/Line**:
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **RecordID** | Идентификатор на реда на счетоводната статия. |
 | **AccountID** | SAF-T кодът, към който е съпоставена счетоводната сметка на реда. |
@@ -187,7 +187,7 @@
 
 ### 4.1. Продажни и покупни фактури (**SalesInvoices**, **PurchaseInvoices**)
 
-| XML таг | Продажни фактури | Покупни фактури |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Продажни фактури</span> | <span style="font-size: 1.1em;">Покупни фактури</span> |
 | --- | --- | --- |
 | **NumberOfEntries** | Брой включени продажни фактури. | Брой включени покупни фактури. |
 | **TotalDebit** | Сума на **InvoiceLineAmount** за редовете с индикатор **D**. | Сума на **InvoiceLineAmount** за редовете с индикатор **D**. |
@@ -209,7 +209,7 @@
 
 Следващите пътища са относителни спрямо **Invoice/Line**:
 
-| XML таг | Продажни фактури | Покупни фактури |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Продажни фактури</span> | <span style="font-size: 1.1em;">Покупни фактури</span> |
 | --- | --- | --- |
 | **AccountID** | SAF-T сметка от съответствието по тип продукт и тип документ. | Същото правило; за протокол за ВОП вижте по-долу. |
 | **ProductCode** | **Product.PartNumber**. | **Product.PartNumber**. |
@@ -233,7 +233,7 @@
 
 **Митническа декларация, InvoiceType = 07.** Редовете се генерират за стоките от внос и, ако има мито, за митото. Те не се копират от референтни документи.
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **Line/ProductCode** | **IMPORTED_PRODUCTS** за стоките от внос; **CUSTOMS_AMOUNT** за митото. |
 | **Line/Description** | **Стоки внос** или **Мито**. |
@@ -251,7 +251,7 @@
 
 ### 4.2. Плащания (**Payments**)
 
-| XML таг | Източник или правило |
+| <span style="font-size: 1.1em;">XML таг</span> | <span style="font-size: 1.1em;">Източник или правило</span> |
 | --- | --- |
 | **NumberOfEntries** | Брой включени плащания. |
 | **TotalDebit** | Сума на дебитните редове в секцията. |
