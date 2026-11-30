@@ -7,5 +7,7 @@
   href: saft-data-preparation.md
 - name: Експорт на SAF-T файлове
   href: saft-export.md
+- name: Месечен SAF-T файл
+  href: monthly-saft-file.md
 - name: Определяне на CustomerId и SupplierId
   href: CustomerId.md
