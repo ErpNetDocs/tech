@@ -4,7 +4,8 @@
   href: saft-profiles/toc.yml
   topicHref: saft-profiles/index.md
 - name: Подготовка на данните
-  href: saft-data-preparation.md
+  href: data-preparation/toc.yml
+  topicHref: data-preparation/saft-data-preparation.md
 - name: Експорт на SAF-T файлове
   href: saft-export.md
 - name: Месечен SAF-T файл

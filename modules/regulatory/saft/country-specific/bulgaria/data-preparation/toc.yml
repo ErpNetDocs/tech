@@ -1,0 +1,4 @@
+- name: Преглед на подготовката
+  href: saft-data-preparation.md
+- name: Настройка на счетоводните сметки за SAF-T
+  href: accounts-preparation.md
