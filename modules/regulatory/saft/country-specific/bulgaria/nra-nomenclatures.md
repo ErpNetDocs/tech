@@ -11,7 +11,7 @@
 
 2. Комбинираната номенклатура на стоките се обновява във втория таб на приложението.
 
-![](pictures/paste-a856b161a4db44dba1d90f45308e0f96.jpg)
+![SAF-T SETUP](pictures/paste-a856b161a4db44dba1d90f45308e0f96.jpg)
 
 <br />
 
