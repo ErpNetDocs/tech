@@ -1,4 +1,12 @@
+- name: Съдържание
+  href: index.md
 - name: Преглед на подготовката
   href: saft-data-preparation.md
 - name: Настройка на счетоводните сметки за SAF-T
   href: accounts-preparation.md
+- name: Банкови сметки
+  href: bank-accounts.md
+- name: Клиенти и доставчици
+  href: customers-suppliers.md
+- name: Определяне на CustomerId и SupplierId
+  href: CustomerId.md
