@@ -4,8 +4,9 @@
   href: saft-profiles/toc.yml
   topicHref: saft-profiles/index.md
 - name: Подготовка на данните
-  href: saft-data-preparation.md
+  href: data-preparation/toc.yml
+  topicHref: data-preparation/index.md
 - name: Експорт на SAF-T файлове
   href: saft-export.md
-- name: Определяне на CustomerId и SupplierId
-  href: CustomerId.md
+- name: Месечен SAF-T файл
+  href: monthly-saft-file.md
