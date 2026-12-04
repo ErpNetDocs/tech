@@ -1,4 +1,4 @@
-# Product types by enterprise company
+# Product types by Enterprise company
 
 Use product types by enterprise company to classify the same [product](index.md) differently across companies without creating separate product records.
 
@@ -10,9 +10,9 @@ Companies may use the same product differently. One company may manufacture it a
 
 ## Use cases
 
-- Classify a product as a finished product for the company that manufactures it and as merchandise for the company that resells it.
-- Classify the same product as a material for a company that uses it in production.
-- Set company-specific types only where needed. Companies without an override use the default type from the product record.
+* Classify a product as a finished product for the company that manufactures it and as merchandise for the company that resells it.
+* Classify the same product as a material for a company that uses it in production.
+* Set company-specific types only where needed. Companies without an override use the default type from the product record.
 
 ### Example: Lumira 40 aluminum profile
 
@@ -21,19 +21,19 @@ Companies may use the same product differently. One company may manufacture it a
 With the feature enabled, all three companies select the same product. The table shows the result when each company saves a document and neither a user nor a rule has set **Line Product Type** beforehand.
 
 | Enterprise company | Company-specific product type | Line Product Type after saving |
-| --- | --- | --- |
-| Manufacturer | Finished product | Finished product |
-| Assembly company | Material | Material |
-| Trading company | Not set | Merchandise |
+| ------------------ | ----------------------------- | ------------------------------ |
+| Manufacturer       | Finished product              | Finished product               |
+| Assembly company   | Material                      | Material                       |
+| Trading company    | Not set                       | Merchandise                    |
 
 The trading company gets **Merchandise** because it has no company-specific type for this product.
 
 ## Who uses this feature
 
-- **Administrators** enable the feature.
-- **Product data managers** maintain the default product type and company-specific overrides.
-- **Accountants** configure accounting templates and verify the results of posting and SAF-T exports.
-- **Document users** continue to select the same product regardless of the enterprise company.
+* **Administrators** enable the feature.
+* **Product data managers** maintain the default product type and company-specific overrides.
+* **Accountants** configure accounting templates and verify the results of posting and SAF-T exports.
+* **Document users** continue to select the same product regardless of the enterprise company.
 
 ## How it works
 
@@ -53,3 +53,5 @@ The trading company gets **Merchandise** because it has no company-specific type
 
 > [!NOTE]
 > Enabling the feature does not populate existing document lines in bulk.
+
+
