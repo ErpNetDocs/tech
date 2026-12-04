@@ -4,6 +4,8 @@ Use product types by enterprise company to classify the same [product](index.md)
 
 ## Business need
 
+ERP.net supports multiple enterprise companies in a single database. These companies can share a product catalog, document workflows, and accounting templates.
+
 Enterprise companies that share a product catalog may use the same product in different ways. One company may manufacture it as a finished product, another may buy and resell it as merchandise, and a third may use it as a material in production. Each company can use the product type that reflects its operations while keeping the same product record and code.
 
 ## Use cases
