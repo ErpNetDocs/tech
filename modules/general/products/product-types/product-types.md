@@ -1,8 +1,23 @@
 # Product types
 
-In ERP.net, a **product type** classifies products for automatic posting. Accounting templates can use the type to post amounts to different general ledger accounts and combine amounts from several products of the same type into a single voucher line. For purchase invoices, the product type also determines which custom properties users can fill in on each line for account analysis.
+In ERP.net, a **product type** defines how a product is handled in business processes and how it can be classified for automatic posting. It can determine whether a product is stocked, shipped, or serviced. Accounting templates can use the type to post amounts to different general ledger accounts and combine amounts from several products of the same type into a single voucher line. For purchase invoices, the product type also determines which custom properties users can fill in on each line for account analysis.
 
-A **product group** organizes the product catalog. It can suggest a default product type for new products, but it does not replace the product type as a posting criterion.
+A **product group** organizes the product catalog. It can suggest a default product type for new products, but it does not replace the product type as a posting criterion or as a source of operational settings.
+
+## How product types affect business flows
+
+Choose the settings according to what the business does with the product, not just what the product is called. A physical item can be stocked, shipped, and serviced. A billable service, such as installation, is a product for invoicing but does not itself need to be stocked or shipped.
+
+| Setting | Effect |
+| --- | --- |
+| **Stocked** | Products of this type can be used in inventory operations. When a store order is released, ERP.net checks that every product on it is stocked. See [Store order stock validation](https://docs.erp.net/model/business-rules/R27442.html). |
+| **Shipped** | Products of this type follow the sales order and logistics flow. On release of a sales invoice, a line for a shippable product must reference a sales order line. See [Sales invoice shipping validation](https://docs.erp.net/model/business-rules/R27071.html). |
+| **Serviced** | Products of this type are treated as items that can be serviced. A guarantee period can be entered on the product only if its type is serviced. This setting describes the item being maintained or repaired, not the service sold to the customer. See [Product guarantee period validation](https://docs.erp.net/model/business-rules/R27397.html). |
+| **Fixed asset** | When a sales invoice for a product of this type is released, the line must use pieces as the unit of measure and a quantity of 1, 0, or −1. See [Sales invoice fixed asset validation](https://docs.erp.net/model/business-rules/R27300.html). |
+
+**Stocked** and **Shipped** are separate settings. If either applies, ERP.net requires a link to a sales order line when releasing a sales invoice for the product. If neither applies, these two checks do not require that link; other invoice checks still apply. See [Sales invoice stock validation](https://docs.erp.net/model/business-rules/R27063.html) and [Sales invoice shipping validation](https://docs.erp.net/model/business-rules/R27071.html).
+
+For example, configure the fictional **Lumira 40 aluminium profile** as stocked and shipped. It can then be included in a store order, but a sales invoice line for it cannot be released without a link to a sales order line. Configure **Lumira 40 installation** as neither stocked nor shipped. It does not belong on a store order, and the stock and shipping checks do not prevent direct sales invoicing for it. If the company also sells and maintains a **Lumira 40 motorized assembly**, its type can be stocked, shipped, and serviced: the assembly goes through logistics and can have a guarantee period, while installation remains a separate billable product.
 
 ## Posting amounts by product type
 
@@ -30,10 +45,10 @@ If you replace a product on an invoice line with one of a different type, review
 
 ## Configure product types
 
-1. **Start with the chart of accounts.** For a given posting process, start with one product type for each distinct account to which product amounts need to be posted. Reuse a type when products share the same account, required dimensions, and operational settings. This is a configuration guideline, not a required one-to-one mapping across all accounting templates.
-2. **Create and assign the types.** In the **Product Types** panel, define each type and assign it to the relevant products. The type can also control whether products can be stocked or shipped. If the type is blank when you select a group for a new product, ERP.net uses the group's default type first, then the general default type if one is set. See the [default product type rule](https://docs.erp.net/model/business-rules/R27477.html).
+1. **Start with the chart of accounts.** For a given posting process, start with one product type for each distinct account to which product amounts need to be posted. Reuse a type when products share the same account, required dimensions, and operational settings. This is a configuration guideline, not a required one-to-one mapping across all accounting templates. Products that post to the same account may still need separate types if their operational settings differ.
+2. **Create and assign the types.** In the **Product Types** panel, define each type, set the appropriate operational options, and assign it to the relevant products. If the type is blank when you select a group for a new product, ERP.net uses the group's default type first, then the general default type if one is set. See the [default product type rule](https://docs.erp.net/model/business-rules/R27477.html).
 3. **Set up the accounting template and invoice properties.** Configure the amount source and the destination accounts. For purchase invoices, add the custom properties needed for the accounts. Do not create a separate product type for each dimension value: **Production** and **Administration**, for example, are values of **Cost Center** to select on the invoice line.
-4. **Verify with a test invoice.** Include several products of the same type and at least one of another type. Check which amounts are combined, which accounts receive them, and whether the voucher contains the expected dimension values.
+4. **Verify the configuration.** Test the applicable operational flows, then post a test invoice with several products of the same type and at least one of another type. Check which amounts are combined, which accounts receive them, and whether the voucher contains the expected dimension values.
 
 ## See also
 
