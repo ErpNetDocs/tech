@@ -1,5 +1,6 @@
-- name: Overview
-  href: index.md 
-- name: Azure authentication
+﻿- name: Overview
+  href: index.md
+- name: Sign in with Microsoft Entra ID
   href: azuread.md
-  
+- name: Sign in with Google
+  href: google.md

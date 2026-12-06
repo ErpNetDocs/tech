@@ -1,61 +1,69 @@
-# Azure authentication
+﻿# Sign in with Microsoft Entra ID
 
-ERP.net supports Azure as an authentication provider. There are a couple of Azure and ERP.net settings that should be configured for this authentication method to work.
+<a id="azure-authentication"></a>
 
-![picture](./pictures/azure1.png)
+Let users sign in to your @@erpnet instance with their Microsoft work or school accounts. Microsoft Entra ID was previously called Azure Active Directory (Azure AD).
 
-### Azure settings
+## Before you start
 
-1. Log into your Azure subscription via https://portal.azure.com.
+- Make sure you can register applications in your organization's Microsoft Entra directory and edit **Domains** as an @@erpnet administrator.
+- Check that the **SEC01 - Sign in with Microsoft Entra ID** license is installed on the @@erpnet instance.
+- Have the @@erpnet ID site address ready. A typical address is `https://example.my.erp.net/id`.
 
-2. Manage Azure Active Directory.
+> [!TIP]
+> To find the ID site address, open the @@webclientfull in a private window. At the sign-in page, copy the part of the browser address before `/Account/Login`.
 
-3. Register your application with your Azure Active Directory tenant by clicking **App registrations** -> **Register an application**.
+<a id="azure-settings"></a>
 
-![picture](./pictures/azure2.png)
+## Set up the application in Microsoft Entra
 
-4. Enter the required details. You can use anything for the name (for example: ERP.net Identity Server). <br> Leave “_Accounts in this organizational directory only (Default Directory only - Single tenant)_” checked.
+1. Open the [Microsoft Entra admin center](https://entra.microsoft.com/). Go to **Entra ID** > **App registrations** > **New registration**.
+2. Enter a name such as **ERP.net sign-in**. If the users are in one Microsoft Entra directory, select **Accounts in this organizational directory only**. Select **Register**.
+3. On the new application's **Overview** page, copy the **Application (client) ID** and **Directory (tenant) ID**. You'll paste both values into @@erpnet.
+4. Go to **Authentication** > **Redirect URI configuration** > **Add Redirect URI**. Select **Web**. Enter your @@erpnet ID site address with `/signin-aad` added to the end. This is the address Microsoft returns users to after sign-in.
 
-5. In the Redirect URI field enter the callback path configured in IdentityServer4 for Azure AD auth. <br>
-This will be **https://`<UIN>`.my.erp.net/id/signin-aad**, where:
+   This is the value for the example instance.
 
-- ``<UIN>`` is the ERP.net unique instance name
-- ``/id`` is the relative path of the ID site
-- ``/signin-aad`` is the endpoint responsible for AZURE AD redirects (/signin-aad is constant for all databases)
+   ```text
+   https://example.my.erp.net/id/signin-aad
+   ```
 
-6. In the “_Select a platform_” drop-down menu, select Web.
+   Replace the example ID site address with your own and select **Configure**. If you use the same Microsoft registration for multiple @@erpnet instances, add the exact address for each one.
 
-![picture](./pictures/azure3.png)
+5. On the **Authentication** page, find **Implicit grant and hybrid flows**. Select **ID tokens** and save.
 
-7. Confirm the app registration creation by clicking **Register**.
+> [!IMPORTANT]
+> Microsoft must be able to return an ID token for @@erpnet sign-in to work.
 
-8. Now, you have a new app registration. Navigate to “_App registrations_” and open your new app.
+See Microsoft's instructions for [registering an application](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app) and [adding redirect URIs](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-redirect-uri).
 
-![picture](./pictures/azure4.png)
+## ERP.net settings
 
-9. Make a note of your Application (client) ID and Directory (tenant) ID values - they should be copied in the corresponding fields in the Sec_Domain_Providers table.
+1. In @@erpnet, go to **Setup** > **Security** > **Domains**. Open the domain marked as default.
+2. In **Domain Providers**, add a record and enter these values.
 
-![picture](./pictures/azure5.png)
+   | Field in @@erpnet | What to enter |
+   | --- | --- |
+   | **Provider Name** | **Azure AD** (`AZUREAD`). This is the name used in the @@erpnet setup. |
+   | **Client ID** | Paste the **Application (client) ID** from Microsoft Entra. |
+   | **Tenant ID** | Paste the **Directory (tenant) ID** from Microsoft Entra. |
+   | **Is Active** | Select this checkbox. |
 
-10. Open “_Authentication_”, located in the left pane. <br>
+   Leave **Client Secret** blank when adding the provider for Microsoft sign-in. For a new provider, keep **Auto Create Account** at **Not Allowed** if users should have an @@erpnet account before signing in. See [Account creation](index.md#account-creation).
 
-If you have to add more redirect URIs (in case you have more than one instance of @@erpnet application server), you can add them via the “_Redirect URIs_” panel, by clicking **Add URI**. <br>
+3. Save the record. Restart the @@erpnet ID site so it loads the new provider. If your hosting team manages the site, ask them to restart it.
 
-Additionally, check the ID tokens checkbox.
+## Test sign-in
 
-![picture](./pictures/azure6.png)
+1. Pick an active @@erpnet test user. Check that the user's **Email** matches their Microsoft account email and that their **Domain** is the default domain or is blank.
+2. Open the @@webclientfull in a private browser window. Select **Sign in with Microsoft** and use the test user's Microsoft account.
+3. Confirm that the @@webclient opens under the expected @@erpnet user.
 
-11. Finally, save your changes.
+## Troubleshooting
 
-### ERP.net settings
-
-1. In the "Setup / Security / Domains" section a "Domain providers" record should be created. <br>
-There is a default domain in the databases and the Azure record should be added there.
- 
-![picture](./pictures/azure7.png) 
-
-2. The users are referenced by their email:
- 
-![picture](./pictures/azure8.png)
-
-3. There should be a license **SEC01 - Security - Sign in with Azure AD**
+| What you see | What to check |
+| --- | --- |
+| **Sign in with Microsoft** is missing or disabled. | Check **Is Active**, confirm the provider is on the default domain, verify that the ID site was restarted, and check the instance's **SEC01** license. |
+| Microsoft reports a redirect URI mismatch. | Compare the address in the error with the **Web** redirect URI in Microsoft Entra. Check the host, the ID site path, and the final `/signin-aad`. |
+| Microsoft rejects the response type. | Check that **ID tokens** is enabled on the **Authentication** page. |
+| Microsoft sign-in succeeds, but @@erpnet says no active account is available. | Check the user's **Email**, **Domain**, and **Active** status. |
