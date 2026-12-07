@@ -37,3 +37,6 @@
 - name: Web sites
   href: web-sites/toc.yml
   topicHref: web-sites/index.md
+- name: Performance
+  href: performance/toc.yml
+  topicHref: performance/index.md

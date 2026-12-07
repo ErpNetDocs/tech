@@ -17,6 +17,7 @@ It is intended primarily for advanced ERP implementation consultants.
 - **[Jobs](./jobs/index.md)** - systems which automatically run processes.
 - **[Security](./security/index.md)** - security-related topics.
 - **[Web sites](./web-sites/index.md)** - web sites, part of @@erpnet.
+- **[Performance](./performance/index.md)** - performance-related topics.
 
 ## Advanced concepts
 
