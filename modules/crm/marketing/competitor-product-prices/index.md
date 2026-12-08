@@ -6,15 +6,16 @@ Use it when gathering market research, preparing a price review, or checking whe
 
 Keeping separate dated observations lets teams review how an offer has changed without losing earlier prices. Recording the source and any known conditions, such as a promotion or a minimum purchase quantity, helps colleagues check what was actually offered before acting on the comparison. **The record captures a market observation; it does not set your selling price.**
 
-## Getting Started
+## Getting started
 
 Before you begin, make sure the Competitor and the corresponding product in your catalog are available.
 
 1. In the Web Client Navigation panel, search for **Competitor Product Prices** and open the list.
 2. Create a record and select the competitor and the corresponding product in your catalog.
 3. Enter the observed price, its currency, and the quantity and unit it covers. 
-4. Check the observation date. If known, add the competitor’s advertised product name or code and the source of the price.
-5. Save the record.
+4. Check the observation date.
+5. If known, add the competitor’s advertised product name or code and the source of the price.
+6. Save the record.
    
 <img width="1588" height="458" alt="image" src="https://github.com/user-attachments/assets/6c6271b5-f5e2-4317-9111-d3f2ec2b35e9" />
 
