@@ -37,17 +37,17 @@ While the instance is working, the system checks the utilization for the last 30
 | --- | --- |
 | **Level 0 - None** | The instance works at full speed. |
 | **Level 1 - HalfPadding** | A wait is added after each operation. |
-| **Level 2 - FullPadding** | A longer wait is added after each operation. |
+| **Level 2 - FullPadding** | A longer wait is added after each operation. At a capacity of 100%, the wait is the same as at Level 1. |
 | **Disabled** | Throttling is turned off for this instance. The percentages are not updated. |
 
 *Padding* is the name of the added wait.
 
-This has several practical consequences:
+In practice, this means the following:
 
 - **There is a tolerance of 20%.** Throttling does not start while the utilization is between 100% and 120%.
 - **The slowdown comes gradually.** Level 2 is reached at least 5 minutes after Level 1, and only if the utilization is still above 120%.
 - **The slowdown also ends gradually.** The calculation covers the last 30 minutes, so after a period of heavy work the instance returns to full speed step by step.
-- **The level can go up and down.** The added waits reduce the load and the level drops. Then the load grows again and the level rises. This is normal for an instance that works around its limit.
+- **The level can go up and down.** The added waits reduce the load and the level drops. Then the load grows again and the level rises. This is normal for an instance that works close to its capacity.
 
 ## How the slowdown works
 
@@ -85,9 +85,9 @@ If the values are missing, the load of the instance is not measured, and the ins
 | --- | --- |
 | **Current utilization** | The utilization in the last completed 5-second interval. It changes quickly and shows what is happening at the moment. It does not affect the throttling level. |
 | **Historic utilization (30 min)** | The utilization in the last 30 minutes, updated every 5 minutes. It determines the throttling level. |
-| **Throttling level** | The level that is applied now. |
+| **Throttling level** | The level that is applied now. The levels are described in [When throttling starts and stops](#when-throttling-starts-and-stops). |
 
-Both percentages show how much of the **license capacity** is used, and not how loaded the server is. 100% means that the instance uses exactly as much as its license allows. For example, a historic utilization of 150% means that in the last 30 minutes the instance has used one and a half times its capacity.
+Both percentages show how much of the **license capacity** is used, and not how loaded the server is. 100% means that the instance uses exactly its whole capacity. For example, a historic utilization of 150% means that in the last 30 minutes the instance has used one and a half times its capacity.
 
 The **Home** page of Instance Manager also has a tile named **App Server**, which is available in the Enterprise editions. It shows the processor load of the application server. This is a different measure, so do not compare it with the percentages for throttling.
 
@@ -110,7 +110,19 @@ The **Throttling** tile shows only the latest values. To see how the load change
 
 Instance Statistics are available in the Enterprise editions, and in the Premium and Max plans of Express and Small Business.
 
-Set **Statistic Type** to *InstanceParameters*, choose a **Date**, and look for `DB Throttling/Historic utilization (30 min)` in the column **Object Name**. The percentage is in the column **Value**. The dates and times are in UTC. For example:
+Set **Statistic Type** to *InstanceParameters* and choose a **Date**. Then look for the following names in the column **Object Name**. They are the same as in **Instance Parameters**.
+
+| Object Name | Value |
+| --- | --- |
+| `DB Throttling/Current utilization` | A percentage, for example *29%* |
+| `DB Throttling/Historic utilization (30 min)` | A percentage, for example *79%* |
+| `DB Throttling/Throttling level` | *Level 0 - None*, *Level 1 - HalfPadding*, *Level 2 - FullPadding* or *Disabled* |
+
+The levels are described in [When throttling starts and stops](#when-throttling-starts-and-stops).
+
+To follow the load during the day, use the historic utilization. The current utilization is only a snapshot of the moment in which it was stored.
+
+For example, these are the values of `DB Throttling/Historic utilization (30 min)` for a part of the day. The dates and times are in UTC.
 
 | From Time | Value |
 | --- | --- |
@@ -121,12 +133,31 @@ Set **Statistic Type** to *InstanceParameters*, choose a **Date**, and look for 
 
 The load was highest in the half hour before 09:10. To see what was running, change **Statistic Type** to *ExecStats*. These rows cover periods of up to 4 hours. The operations with the highest value in the column **Total** are the first to check.
 
+### Reading the values through the Domain API
+
+If your plan includes the [Domain API](https://docs.erp.net/dev/domain-api/index.html), an external application can also read the values, for example to send an alert when the load is high.
+
+| Entity | Contains | Key | Value |
+| --- | --- | --- | --- |
+| [Systems.Monitoring.InstanceParameters](xref:Systems.Monitoring.InstanceParameters) | The latest values | `ParameterName` | `ParameterValue` |
+| [Systems.Monitoring.InstanceStatistics](xref:Systems.Monitoring.InstanceStatistics) | The history | `ObjectName` | `Value` |
+
+The keys are the same in both entities:
+
+- `DB Throttling/Current utilization`
+- `DB Throttling/Historic utilization (30 min)`
+- `DB Throttling/Throttling level`
+
+The values are text, for example `79%`.
+
+To get a value, read the rows and find its key in the result. In **InstanceStatistics**, filter the rows by `StatisticDate` (in UTC) and by `StatisticType` first. In the API, the statistic type *InstanceParameters* is called `Parameter`.
+
 ## What to do when the instance is throttled
 
 Start by finding what creates the load. Open [Instance Manager](#how-to-read-the-values) and expand **Monitoring** in the menu. The following pages are useful:
 
 - **Apps** shows how much each application loads the server.
-- **Exec Stats** shows the individual operations. The ones with the highest **Total Time Ms** are the first to check. An operation that is fast, but runs thousands of times, can be heavier than a single slow report.
+- **Exec Stats** shows the individual operations. The ones with the highest **Total Time Ms** are the first to check. An operation that is fast, but runs thousands of times, can be heavier than a single slow report. The page covers the period since the moment shown above the table, next to **Statistics since**. For earlier periods, use [Instance Statistics](#how-to-see-the-load-over-time).
 
 Then reduce the load, or spread it over time:
 
