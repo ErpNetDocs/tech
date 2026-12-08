@@ -6,4 +6,6 @@
 - name: Bonus programs
   href: bonus-programs/toc.yml
   topicHref: bonus-programs/index.md
+- name: Competitor product prices
+  href: competitor-product-prices/index.md
   
