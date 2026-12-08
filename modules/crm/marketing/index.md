@@ -29,7 +29,8 @@ This section provides the core master data used to define marketing segments, cl
 | **Target Groups**            | Segments of customers or prospects that campaigns and activities are aimed at.                          |
 | **Competitors**              | Records of competing organizations used for comparison, analysis, and intelligence.                     |
 | **Marketing Activity Types** | Classification codes defining the nature of the activity (for example, *Promotion*, *Event*, *Survey*). |
-| **[Distribution Channels](https://docs.erp.net/tech/modules/crm/marketing/distribution-channels/index.html)**    | The methods or intermediaries used to deliver products or services to end customers.                    |
+| **Competitor product prices** | Records product prices for comparison between our and competitors' products. |
+| **Distribution Channels** | The methods or intermediaries used to deliver products or services to end customers. |
 
 ### Setup
 
