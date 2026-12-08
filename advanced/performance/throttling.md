@@ -13,7 +13,7 @@ Throttling never refuses or cancels an operation, and no data is lost. The resul
 
 The load of an instance comes from the **operations** that it sends to the server, such as opening a document, saving it, or running a report. It does not matter whether they come from users, jobs, web sites or integrations. The system measures how long the server takes to process the operations, and adds these times together.
 
-- **Each operation is measured separately.** If four users run a report at the same moment, and each report takes 5 seconds, this is 20 seconds of work. This is why the utilization can be higher than 100%.
+- **Each operation is measured separately.** If four users run a report at the same moment, the times of all four reports are added together. This is why the utilization can be higher than 100%.
 - **The time on the side of the user does not count.** The time in which the browser or the client application shows the data is not included. The waits added by throttling are not included either.
 
 The total is compared with the capacity over the **last 30 minutes**. The result is the **utilization**. A short peak is usually not a problem, because it is averaged with the rest of the period.
@@ -62,14 +62,6 @@ When an operation finishes, the server waits before it continues. The length of 
 | 40% | 1.3 x the duration | 1.6 x the duration |
 | 70% | 1.15 x the duration | 1.3 x the duration |
 | 100% | 1 x the duration | 1 x the duration |
-
-For example, this is how long an operation of 2 seconds takes in an instance with a capacity of 40%:
-
-| Level | Operation | Added wait | Total |
-| --- | --- | --- | --- |
-| Level 0 | 2 s | - | 2 s |
-| Level 1 | 2 s | 2.6 s | 4.6 s |
-| Level 2 | 2 s | 3.2 s | 5.2 s |
 
 The purpose of throttling is to bring the load of the instance closer to its capacity, while all of its work continues. This keeps the shared server resources available to all instances, and helps each of them when another one is overloaded.
 
