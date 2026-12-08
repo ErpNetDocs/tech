@@ -8,22 +8,23 @@ The capacity does not limit what users can do or how much data they can store. T
 
 ## Why the capacity depends on the license
 
-Instances of the Express and Small Business editions share server resources with other instances. Without a limit, a single heavy report or a badly planned integration in one company could slow down everyone else on the same servers.
+Instances of the Express and Small Business editions share server resources with other instances. The capacity keeps this sharing fair. It reduces the effect that heavy work in one company can have on the others.
 
 The number of licensed sessions shows how many people the instance is meant to serve, and therefore how much work is normal for it. An instance with more sessions is expected to do more work, so it is entitled to a larger part of the core.
 
 ## How the capacity is calculated
 
-The capacity is the sum of two parts:
+For the Express and Small Business editions, the capacity is the sum of two parts:
 
-- **System reserve** - a fixed part that does not depend on the number of sessions. It provides for the work that the system does on its own, such as jobs, sending and receiving mail, and other background tasks. This work does not take a license, but it still uses the capacity of the instance.
+- **System reserve** - a fixed part that does not depend on the number of sessions. It adds capacity for the work that the system does on its own, such as jobs, sending and receiving mail, and other background tasks. This work does not take a license.
 - **Session share** - a part that grows with every licensed session, until the total reaches 100%.
 
 | Edition | System reserve | Added by each licensed session | Reaches 100% at |
 | --- | --- | --- | --- |
 | Express | 5% | about 1.6% | 60 sessions |
 | Small Business | 10% | 3% | 30 sessions |
-| Enterprise | - | - | Always 100% |
+
+The highest capacity of these editions is 100%, which is one full core.
 
 For example, a Small Business instance with 10 licensed sessions has a capacity of 10% + 10 x 3% = **40%**.
 
@@ -37,27 +38,27 @@ The following table shows the capacity for some typical numbers of sessions:
 | 30 | 52% | 100% |
 | 60 | 100% | 100% |
 
-When the capacity reaches 100%, additional sessions allow more people to work at the same time, but do not increase the capacity. An instance with a capacity of 100% is not slowed down by throttling.
+When the capacity reaches 100%, additional sessions allow more people to work at the same time, within the same capacity. [Throttling](./throttling.md) applies to these instances in the same way.
 
 ## What to keep in mind
 
 - **Licensed sessions count, not active ones.** An instance with 10 licensed sessions has a capacity of 40% even when only two people are working, and those two people can use all of it.
-- **The capacity is shared by the whole instance.** Users, jobs, web sites and integrations all draw from it. It is not divided between the users, so one heavy operation can use up the capacity for everyone.
-- **The system reserve is not kept aside.** It only increases the total. The users and the background tasks share the whole capacity, and neither of them has a guaranteed part of it.
-- **License reservations do not change the capacity.** [Reserving licenses](../security/sessions-and-licenses.md#reserved-licenses) for named accounts guarantees that these users can always sign in. It does not give them a part of the capacity, and it does not protect them from throttling.
-- **A changed license is applied when the instance starts.** The capacity is calculated once, when the instance is started on the application server. If sessions are added while it is running, the new capacity applies after the next restart of the instance.
+- **The capacity is shared by the whole instance.** Users, jobs, web sites and integrations all draw from it. It is not divided between the users, so each of them can use more when the others need less.
+- **The system reserve is available to everyone.** It is not set aside for the background tasks. When they need less, the users can use it too.
+- **License reservations do not change the capacity.** [Reserving licenses](../security/sessions-and-licenses.md#reserved-licenses) for named accounts guarantees that these users can always sign in. The capacity is still shared by the whole instance.
+- **A changed license takes effect when the instance starts.** The capacity is calculated at that moment. When sessions are added, the new capacity applies from the next start of the instance.
 
 ## Enterprise editions
 
-The Enterprise editions are licensed by cores, not by sessions. Their capacity is always 100%, and they are not slowed down by throttling.
+The Enterprise editions are licensed by cores, not by sessions, and they are not slowed down by throttling.
 
-When the instance is licensed for a single core, the system still measures the load and shows it. The percentages then help to judge whether one core is enough. With more than one core, the load is not measured.
+When the instance is licensed for a single core, the system still measures the load and shows it as a percentage of this core. The percentages then help to judge whether one core is enough. To find them, see [How to read the values](./throttling.md#how-to-read-the-values). With more than one core, the load is not measured.
 
 ## When the capacity is not enough
 
 First check what creates the load. A single report, job or integration can be responsible for most of it. See [What to do when the instance is throttled](./throttling.md#what-to-do-when-the-instance-is-throttled).
 
-If the load comes from normal work, the instance needs a higher capacity:
+If the load comes from regular work, the capacity can be increased:
 
 - **More licensed sessions** raise the capacity of the Express and Small Business editions, until it reaches 100%. For example, going from 10 to 15 sessions in Small Business raises it from 40% to 55%.
 - **An Enterprise edition** is the next step when the capacity has already reached 100%. It is licensed by cores, and can have more than one.

@@ -1,6 +1,8 @@
 # Throttling
 
-Throttling slows down an instance that has used more than its [license capacity](./license-capacity.md) for a longer time. The system does this by adding waits to the work of the instance.
+Throttling keeps the shared server resources fairly distributed between the instances. When the load of an instance stays above its [license capacity](./license-capacity.md) for a longer time, the system slows the instance down by adding waits to its work. When the load goes down, the instance returns to full speed.
+
+Throttling applies to the Express and Small Business editions. The Enterprise editions are not slowed down.
 
 Throttling never refuses or cancels an operation, and no data is lost. The result is the same, it only arrives later.
 
@@ -11,8 +13,7 @@ Throttling never refuses or cancels an operation, and no data is lost. The resul
 
 The load of an instance comes from the **operations** that it sends to the server, such as opening a document, saving it, or running a report. It does not matter whether they come from users, jobs, web sites or integrations. The system measures how long the server takes to process the operations, and adds these times together.
 
-- **Simultaneous operations are added up.** If four users each run a report that takes 5 seconds, this is 20 seconds of work, even if all four reports run at the same moment. This is why the utilization can be higher than 100%.
-- **Waiting for another operation also counts.** For example, if a record is locked by another user, the time until it is released is included.
+- **Each operation is measured separately.** If four users run a report at the same moment, and each report takes 5 seconds, this is 20 seconds of work. This is why the utilization can be higher than 100%.
 - **The time on the side of the user does not count.** The time in which the browser or the client application shows the data is not included. The waits added by throttling are not included either.
 
 The total is compared with the capacity over the **last 30 minutes**. The result is the **utilization**. A short peak is usually not a problem, because it is averaged with the rest of the period.
@@ -45,7 +46,7 @@ This has several practical consequences:
 
 - **There is a tolerance of 20%.** Throttling does not start while the utilization is between 100% and 120%.
 - **The slowdown comes gradually.** Level 2 is reached at least 5 minutes after Level 1, and only if the utilization is still above 120%.
-- **The slowdown can continue after the heavy work has ended.** The time of a heavy report stays in the calculation for 30 minutes, so the instance can remain slower for a while after the report has finished.
+- **The slowdown also ends gradually.** The calculation covers the last 30 minutes, so after a period of heavy work the instance returns to full speed step by step.
 - **The level can go up and down.** The added waits reduce the load and the level drops. Then the load grows again and the level rises. This is normal for an instance that works around its limit.
 
 ## How the slowdown works
@@ -53,14 +54,14 @@ This has several practical consequences:
 When an operation finishes, the server waits before it continues. The length of the wait depends on two things:
 
 - **The duration of the operation.** A long operation is followed by a long wait, while the wait after a very short one is hardly noticeable.
-- **The capacity of the instance.** The lower the capacity, the longer the wait.
+- **The capacity of the instance.** The higher the capacity, the shorter the wait.
 
 | Capacity | Wait at Level 1 | Wait at Level 2 |
 | --- | --- | --- |
 | 25% | 1.37 x the duration | 1.75 x the duration |
 | 40% | 1.3 x the duration | 1.6 x the duration |
 | 70% | 1.15 x the duration | 1.3 x the duration |
-| 100% | No wait | No wait |
+| 100% | 1 x the duration | 1 x the duration |
 
 For example, this is how long an operation of 2 seconds takes in an instance with a capacity of 40%:
 
@@ -70,16 +71,21 @@ For example, this is how long an operation of 2 seconds takes in an instance wit
 | Level 1 | 2 s | 2.6 s | 4.6 s |
 | Level 2 | 2 s | 3.2 s | 5.2 s |
 
-The waits leave more of the server resources to the other instances. This is the purpose of throttling: the overloaded instance continues to work, but at a pace closer to its capacity.
+The purpose of throttling is to bring the load of the instance closer to its capacity, while all of its work continues. This keeps the shared server resources available to all instances, and helps each of them when another one is overloaded.
 
-The waits apply to **everyone in the instance**: users, jobs, web sites and integrations. It does not matter who created the load.
+Throttling is not a hard limit. The instance can continue to use more than its capacity, only at a slower pace. This is why the utilization can stay above 100% even at Level 2.
+
+The waits apply to the **whole instance**: users, jobs, web sites and integrations.
 
 > [!NOTE]
-> An instance with a capacity of 100% is not slowed down. Its level may still rise to show that the load is high, but no wait is added.
+> When an Enterprise instance is licensed for a single core, its level may still rise to show that the load is high, but no wait is added.
 
 ## How to read the values
 
-The values are shown in the **Throttling** tile on the home page of **Instance Manager**. The same values are available in the **Instance Parameters** system monitoring view, where their names start with `DB Throttling/`.
+You can see the values in two places:
+
+- **In Instance Manager.** This is the web site for monitoring and managing the instance. Its address is usually `https://<your-erpnet-instance>.my.erp.net/manage`. The values are on the **Home** page, in the tile named **Throttling**. To open Instance Manager, you need the **Server Control** [system permission](../../reference/system-permissions.md).
+- **In the web client.** Open **System** > **Monitoring** > **Instance Parameters**. The names of the values start with `DB Throttling/`.
 
 If the values are missing, the load of the instance is not measured, and the instance is not throttled.
 
@@ -90,6 +96,8 @@ If the values are missing, the load of the instance is not measured, and the ins
 | **Throttling level** | The level that is applied now. |
 
 Both percentages show how much of the **license capacity** is used, and not how loaded the server is. 100% means that the instance uses exactly as much as its license allows. For example, a historic utilization of 150% means that in the last 30 minutes the instance has used one and a half times its capacity.
+
+The **Home** page of Instance Manager also has a tile named **App Server**, which is available in the Enterprise editions. It shows the processor load of the application server. This is a different measure, so do not compare it with the percentages for throttling.
 
 The values are best read together:
 
@@ -104,13 +112,29 @@ The values are best read together:
 > - The measurement starts from zero when the instance is restarted. During the first 30 minutes the historic utilization is lower than usual, because the period is not yet full.
 > - While the instance is idle, the values are not updated, and the last ones remain visible.
 
+## How to see the load over time
+
+The **Throttling** tile shows only the latest values. To see how the load changes during the day, go to the web client and open **System** > **Monitoring** > **Instance Statistics**. The system stores the values there every 30 minutes.
+
+Instance Statistics are available in the Enterprise editions, and in the Premium and Max plans of Express and Small Business.
+
+Set **Statistic Type** to *InstanceParameters*, choose a **Date**, and look for `DB Throttling/Historic utilization (30 min)` in the column **Object Name**. The percentage is in the column **Value**. The dates and times are in UTC. For example:
+
+| From Time | Value |
+| --- | --- |
+| 08:10 | 45% |
+| 08:40 | 85% |
+| 09:10 | 135% |
+| 09:40 | 70% |
+
+The load was highest in the half hour before 09:10. To see what was running, change **Statistic Type** to *ExecStats*. These rows cover periods of up to 4 hours. The operations with the highest value in the column **Total** are the first to check.
+
 ## What to do when the instance is throttled
 
-Start by finding what creates the load. The following pages are in the **Monitoring** section of Instance Manager:
+Start by finding what creates the load. Open [Instance Manager](#how-to-read-the-values) and expand **Monitoring** in the menu. The following pages are useful:
 
 - **Apps** shows how much each application loads the server.
 - **Exec Stats** shows the individual operations. The ones with the highest **Total Time Ms** are the first to check. An operation that is fast, but runs thousands of times, can be heavier than a single slow report.
-- **Wait Stats** shows how much the instance has been slowed down. The row **DB Throttling - Padding** contains the total added wait in the column **Total Hold Lock Time Ms**, accumulated since the moment in **Statistics Since**.
 
 Then reduce the load, or spread it over time:
 
@@ -118,4 +142,4 @@ Then reduce the load, or spread it over time:
 - Let the integrations read only the data that has changed, and not everything every time.
 - Use filters in the navigators and reports, and show only the columns that are needed. [Calculated attributes](../calculated-attributes/QA/How-to-create-an-optimally-fast-calculated-attribute.md) deserve special attention, because they can make a list much slower.
 
-If the load comes from normal work and cannot be reduced, the instance needs a higher [license capacity](./license-capacity.md#when-the-capacity-is-not-enough).
+If the load comes from regular work and cannot be reduced, consider a higher [license capacity](./license-capacity.md#when-the-capacity-is-not-enough).
