@@ -1,6 +1,6 @@
 # Throttling
 
-Throttling keeps the shared server resources fairly distributed between the instances. When the load of an instance stays above its [license capacity](./license-capacity.md) for a longer time, the system slows the instance down by adding waits to its work. When the load goes down, the instance returns to full speed.
+Throttling keeps the shared server resources fairly distributed between the instances. When the load of an instance stays above its [licensed capacity](./licensed-capacity.md) for a longer time, the system slows the instance down by adding waits to its work. When the load goes down, the instance returns to full speed.
 
 Throttling applies to the Express and Small Business editions. The Enterprise editions are not slowed down.
 
@@ -87,7 +87,7 @@ If the values are missing, the load of the instance is not measured, and the ins
 | **Historic utilization (30 min)** | The utilization in the last 30 minutes, updated every 5 minutes. It determines the throttling level. |
 | **Throttling level** | The level that is applied now. The levels are described in [When throttling starts and stops](#when-throttling-starts-and-stops). |
 
-Both percentages show how much of the **license capacity** is used, and not how loaded the server is. 100% means that the instance uses exactly its whole capacity. For example, a historic utilization of 150% means that in the last 30 minutes the instance has used one and a half times its capacity.
+Both percentages show how much of the **licensed capacity** is used, and not how loaded the server is. 100% means that the instance uses exactly its whole capacity. For example, a historic utilization of 150% means that in the last 30 minutes the instance has used one and a half times its capacity.
 
 The **Home** page of Instance Manager also has a tile named **App Server**, which is available in the Enterprise editions. It shows the processor load of the application server. This is a different measure, so do not compare it with the percentages for throttling.
 
@@ -165,4 +165,4 @@ Then reduce the load, or spread it over time:
 - Let the integrations read only the data that has changed, and not everything every time.
 - Use filters in the navigators and reports, and show only the columns that are needed. [Calculated attributes](../calculated-attributes/QA/How-to-create-an-optimally-fast-calculated-attribute.md) deserve special attention, because they can make a list much slower.
 
-If the load comes from regular work and cannot be reduced, consider a higher [license capacity](./license-capacity.md#when-the-capacity-is-not-enough).
+If the load comes from regular work and cannot be reduced, consider a higher [licensed capacity](./licensed-capacity.md#when-the-capacity-is-not-enough).

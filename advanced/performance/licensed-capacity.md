@@ -1,6 +1,6 @@
-# License capacity
+# Licensed capacity
 
-Every @@erpnet instance has a **license capacity**. This is the amount of processing power that the license entitles the instance to. It is a general measure, which covers all the server resources that the instance uses.
+Every @@erpnet instance has a **licensed capacity**. This is the amount of processing power that the license entitles the instance to. It is a general measure, which covers all the server resources that the instance uses.
 
 The capacity is expressed as a percentage of one **core**. In licensing, a core is a unit of server capacity, and not a specific processor. **100%** is the capacity of one full core.
 
