@@ -34,4 +34,5 @@ The CRM module consists of several **submodules**, each managing a specific aspe
 | **[Sales](https://docs.erp.net/tech/modules/crm/sales/index.html?q=crm%20Sales)** | Manages sales order documents. |
 | **[Sales Force](https://docs.erp.net/tech/modules/crm/sales-force/index.html)** | Manages sales personnel, their group structures, assignment rules, and performance targets, providing tools to define, organize, and track the activities and objectives of sales representatives within the CRM framework.
 | **[Subscriptions](https://docs.erp.net/tech/modules/crm/sales-force/index.html)** | Handles agreements with customers for periodic delivery of services and billing.
+| **[Party communications](https://docs.erp.net/tech/modules/crm/party-communications/index.html)** | Records instances of interaction with the parties.
 | **[Client Center](https://docs.erp.net/tech/modules/crm/clientcenter/index.html)** | Offers a single platform for customer engagement and self-service. |
