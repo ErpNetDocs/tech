@@ -1,10 +1,6 @@
 # CRM
 
-## Notable features
-
-## Other features
-
-### 1. Bonus programs - Sum Quantities Regardless Of Measurement Unit
+## 1. Bonus programs - Sum quantities regardless of measurement unit
 
 The new **Sum Quantities Regardless Of Measurement Unit** checkbox in the bonus program definition allows products with different base measurement units to contribute to a shared quantity threshold. This supports bonus programs based on the combined numeric quantity of products selected through the **Products** panel or **Condition Product Group**, including its subgroups.
 
@@ -13,3 +9,13 @@ When the checkbox is selected, ERP.net sums the numeric base quantities of match
 The checkbox is **disabled by default**, preserving existing behavior: quantities from products with different base measurement units are not added together, and products matched only through **Condition Product Group** do not contribute to the quantity total.
 
 For configuration details and examples, see [Configuring bonus programs](../../../modules/crm/pricing/bonus-programs/configuration.md#sum-quantities-regardless-of-measurement-unit).
+
+## 2. Compare competitor prices against your own products
+
+With **Competitor Product Prices** in ERP.net Marketing, you can link each observed competitor price to the corresponding product in your own catalog, even when the competitor uses a different name or SKU. That gives marketing and pricing teams a shared reference for price reviews, rather than having to piece together old spreadsheets, screenshots, and notes.
+
+- **Make fairer comparisons.** Record the currency, quantity, and unit alongside the price. If a competitor advertises a pack of 12 and you sell by the unit, you can see what the advertised price actually covers before comparing it with yours.
+- **See how prices change over time.** Keep dated observations for the same product so you can see whether a price was observed once or appeared repeatedly.
+- **Check the evidence before acting.** Record the source and add notes so colleagues can revisit the original offer and understand any conditions you captured, such as a limited-time promotion.
+
+<img width="1902" height="485" alt="image" src="https://github.com/user-attachments/assets/9d9d412d-80cb-43e2-9770-ebb060493f93" />
