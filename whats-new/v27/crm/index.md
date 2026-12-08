@@ -19,3 +19,15 @@ With **Competitor Product Prices** in ERP.net Marketing, you can link each obser
 - **Check the evidence before acting.** Record the source and add notes so colleagues can revisit the original offer and understand any conditions you captured, such as a limited-time promotion.
 
 <img width="1902" height="485" alt="image" src="https://github.com/user-attachments/assets/9d9d412d-80cb-43e2-9770-ebb060493f93" />
+
+## 3. Add products to sales orders by distribution channel
+
+The new **Products by Distribution Channel** functional panel in the ERP.net Web Client lets you add products to a sales order directly from the assortment assigned to its distribution channel.
+
+Open a sales order, select a **Distribution Channel** in the header, then choose **Form → Functional panels → Products by Distribution Channel**. The panel lists active products per distribution channel and refreshes when you change the channel.
+
+Like the other three functional panels, users can click **+** to add a sales oredr line and product or increase its quantity, and **−** to decrease it. When the quantity reaches zero, the order line is removed.
+
+The panel shows which products are assigned to the channel, not how many are in stock.
+
+![picture](distribchannel.png)
