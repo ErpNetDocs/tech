@@ -10,3 +10,5 @@
   href: saft-export.md
 - name: Месечен SAF-T файл
   href: monthly-saft-file.md
+- name: Годишен SAF-T файл
+  href: annual-saft-file.md
