@@ -8,7 +8,7 @@ Users can access the page for a customer with the **[external role](https://docs
 
 ## Order visibility
 
-Starting with ERP.net v.27, an order linked to the customer can be visible regardless of its distribution channel once it reaches the **Released** system state. Before it reaches **Released**, the order is visible only if its distribution channel matches the current Client Center site's distribution channel.
+Starting with ERP.net v.27, an order is visible before it reaches the **Released** system state only if its distribution channel matches the current Client Center site's distribution channel. This means that orders created outside the Client Center on a different distribution channel are hidden from customers on that site until they reach **Released**. Once an order reaches **Released**, its distribution channel no longer limits its visibility.
 
 Orders started in [New Order](new-order.md) are assigned the current site's distribution channel. This lets customers find their saved orders before they submit them.
 
