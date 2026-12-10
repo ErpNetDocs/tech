@@ -94,3 +94,18 @@ Template projects help teams standardize project initialization by allowing user
 *System field name:* `Template`
 
 ![Project Template](pictures/project-template.png)
+
+### Project stakeholders
+
+A Project can include people or organizations that have an interest in it, can influence it, or are affected by its outcome. They do not need to be part of the project team. Recording stakeholders helps the team decide whom to consult, involve in decisions, or keep informed.
+
+In the **Stakeholders** panel, select a person or organization and assign a **Stakeholder Role**. The role describes how the stakeholder is involved. Leave **Project Area** blank if the role applies to the entire Project, or select a Project Area if it applies only to that part of the Project.
+
+**Interest Level** indicates how strongly the stakeholder is interested in or affected by the outcome. **Influence Level** indicates how much the stakeholder can shape decisions or outcomes. Both levels default to **Medium** and can be set independently. **Attitude** can be left blank if it has not been assessed. Use **Notes** to record relevant context, and clear **Is Active** when the stakeholder is no longer relevant to the Project.
+
+For example, in an ERP implementation, a **Project Sponsor** provides direction for the entire Project, so no Project Area is selected. A **Business Owner** represents the Finance department in the **Finance** Project Area. A **Key User** validates workflows in the **Warehouse** Project Area and may have high interest in the outcome but limited influence over project-wide decisions.
+
+Configuration path: Project definition → Stakeholders panel  
+Display panel name: `Stakeholders`
+
+![Project Stakeholders](pictures/stakeholders.png)
