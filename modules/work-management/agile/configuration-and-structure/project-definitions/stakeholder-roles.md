@@ -1,8 +1,8 @@
 ## Stakeholder Roles
 
-A Stakeholder Role in Agile PM describes how a person or organization is involved in a Project. A stakeholder may influence the Project, have an interest in its outcome, or be affected by it without taking part in the day-to-day work.
+A Stakeholder Role describes how a person or organization is involved in a Project. For example, a **Project Sponsor** provides direction, a **Business Owner** represents business needs, and a **Key User** gives feedback from an end-user perspective.
 
-Roles such as Project Sponsor, Business Owner, and Key User help project teams distinguish who provides direction, who represents business needs, and who gives feedback on the proposed solution. The same role definition can be used across multiple Projects.
+Use **Stakeholder Roles** to define the roles you want to assign to stakeholders. Define a role once and reuse it across Projects. To assign a role to a person or organization in a specific Project, see [Project stakeholders](projects.md#project-stakeholders).
 
 ![Stakeholder Roles](pictures/stakeholder-roles.png)
 
@@ -11,5 +11,7 @@ Roles such as Project Sponsor, Business Owner, and Key User help project teams d
 Each Stakeholder Role requires a name. An optional description can explain when to use the role, and notes can capture additional guidance, such as how to distinguish it from similar roles.
 
 A role is active by default. Its active status indicates whether the role is currently available for use.
+
+For details on assigning a role to a person or organization in a specific Project, see [Project stakeholders](projects.md#project-stakeholders).
 
 ![Stakeholder Role Form](pictures/stakeholder-role-form.png)
