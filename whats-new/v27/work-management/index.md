@@ -21,3 +21,11 @@ Whenever the System State changes, the corresponding field is automatically upda
 This provides direct visibility into who moved a Case to each state and improves traceability throughout its lifecycle.
 
 For more information, see [R101788 - Case: Set State Change User](https://docs.erp.net/model/business-rules/R101788.html)
+
+### 3. Managing project stakeholders in Agile PM
+
+Agile PM now lets teams record who is involved in a project and what role they play. In a project’s **Stakeholders** panel, teams can assign reusable roles to people and organizations for the whole project or for a specific project area.
+
+Teams can record each stakeholder’s interest, influence, and attitude to decide who to involve in decisions and who to keep informed. Involving the right people early helps teams spot differences in expectations before they lead to rework.
+
+For more information, see [Project stakeholders](../../../modules/work-management/agile/configuration-and-structure/project-definitions/projects.md#project-stakeholders) and [Stakeholder Roles](../../../modules/work-management/agile/configuration-and-structure/project-definitions/stakeholder-roles.md).
