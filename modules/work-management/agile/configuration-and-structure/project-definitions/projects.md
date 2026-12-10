@@ -99,9 +99,24 @@ Template projects help teams standardize project initialization by allowing user
 
 A Project can include people or organizations that have an interest in it, can influence it, or are affected by its outcome. They do not need to be part of the project team. Recording stakeholders helps the team decide whom to consult, involve in decisions, or keep informed.
 
-In the **Stakeholders** panel, select a person or organization and assign a **Stakeholder Role**. The role describes how the stakeholder is involved. Leave **Project Area** blank if the role applies to the entire Project, or select a Project Area if it applies only to that part of the Project.
+In the Project's **Stakeholders** panel, select a person or organization in **Stakeholder Party** and assign a [Stakeholder Role](stakeholder-roles.md). The role describes how the stakeholder is involved.
 
-**Interest Level** indicates how strongly the stakeholder is interested in or affected by the outcome. **Influence Level** indicates how much the stakeholder can shape decisions or outcomes. Both levels default to **Medium** and can be set independently. **Attitude** can be left blank if it has not been assessed. Use **Notes** to record relevant context, and clear **Is Active** when the stakeholder is no longer relevant to the Project.
+- Leave **Project Area** blank if the stakeholder's role applies to the entire Project.
+- Select a [Project Area](project-areas.md) if the role applies only to that part of the Project.
+
+**Interest, influence, and attitude**
+
+Interest and influence are assessed separately. A stakeholder may be strongly affected by the outcome but have little influence over project decisions.
+
+- **Interest Level** describes how much the stakeholder cares about or is affected by the outcome.
+- **Influence Level** describes how much the stakeholder can shape decisions, execution, or outcomes.
+
+Both levels can be set to **Low**, **Medium**, or **High** and default to **Medium**.
+
+**Attitude** describes the stakeholder's current position toward the Project, from **Highly Resistant** to **Highly Supportive**. It can be left blank if the attitude has not been assessed. **Neutral** indicates that it has been assessed and is neither resistant nor supportive.
+
+Use **Notes** to record relevant context, such as a concern to follow up on. New stakeholder records are active by default. Clear **Is Active** when the stakeholder is no longer relevant to the Project.
+
 
 For example, in an ERP implementation, a **Project Sponsor** provides direction for the entire Project, so no Project Area is selected. A **Business Owner** represents the Finance department in the **Finance** Project Area. A **Key User** validates workflows in the **Warehouse** Project Area and may have high interest in the outcome but limited influence over project-wide decisions.
 
