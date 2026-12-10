@@ -13,6 +13,7 @@ These include:
 - [Project Areas](project-areas.md) – subdivisions used to organize work within a Project, across a Project Group, or globally across all Projects and Project Groups.
 - [Project Milestones](project-milestones.md) – checkpoints representing key events and goals within a Project, within a Project Group, or globally across all Projects and Project Groups.
 - [Sprints](sprints.md) – fixed timeboxes (typically 1–4 weeks) used to plan and track the execution of cases toward a defined sprint goal.
+- [Stakeholder Roles](stakeholder-roles.md) – reusable role definitions that describe how people and organizations are involved in Projects.
 
 These elements provide the operational framework within which work is planned, executed, and monitored.  
 They are built on top of the foundational setup from [Main setup](../main-setup/index.md) section and are essential for the day-to-day functioning of the **Agile PM** module.
