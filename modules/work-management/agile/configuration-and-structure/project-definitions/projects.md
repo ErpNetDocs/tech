@@ -117,8 +117,13 @@ Both levels can be set to **Low**, **Medium**, or **High** and default to **Medi
 
 Use **Notes** to record relevant context, such as a concern to follow up on. New stakeholder records are active by default. Clear **Is Active** when the stakeholder is no longer relevant to the Project.
 
+**Example: Identifying stakeholders in an ERP implementation**
 
-For example, in an ERP implementation, a **Project Sponsor** provides direction for the entire Project, so no Project Area is selected. A **Business Owner** represents the Finance department in the **Finance** Project Area. A **Key User** validates workflows in the **Warehouse** Project Area and may have high interest in the outcome but limited influence over project-wide decisions.
+An organization is implementing an ERP system for its finance and warehouse operations. To identify stakeholders, the project team considers who makes decisions for the entire project, who represents each business area, and whose daily work will change.
+
+- **Operations Director — Project Sponsor.** The director approves the budget and resolves decisions that affect both departments. Leave **Project Area** blank because the role applies to the entire project. The director has **High** interest in the rollout and **High** influence over project decisions.
+- **Finance Manager — Business Owner.** The manager represents the Finance department and approves its requirements. Select **Finance** as the **Project Area**. The manager has **High** interest in the outcome and **High** influence over decisions in that area.
+- **Warehouse Operator — Key User.** The operator tests the new picking workflow and provides feedback but does not approve process changes. Select **Warehouse** as the **Project Area**. The operator has **High** interest because the workflow affects their daily work, but **Low** influence over decisions. If the operator supports the change, set **Attitude** to **Supportive**.
 
 Configuration path: Project definition → Stakeholders panel  
 Display panel name: `Stakeholders`
