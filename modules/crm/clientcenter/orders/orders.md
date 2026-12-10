@@ -1,10 +1,24 @@
 # Orders
 
-The Orders page is home to all orders linked to a customer.
+The **Orders** page lists the orders a customer can see in the Client Center.
 
-It is visible to all Client Center users accessing this customers's data with an **[external role](https://docs.erp.net/tech/modules/crm/sales/customers/external-access.html#roles)** **L20 - Orders** and above.
+Users can access the page for a customer with the **[external role](https://docs.erp.net/tech/modules/crm/sales/customers/external-access.html#roles)** **L20 - Orders** or higher.
 
 ![pictures](pictures/orders_page_new_new.png)
+
+## Order visibility
+
+Starting with ERP.net v.27, an order linked to the customer can be visible regardless of its distribution channel once it reaches the **Released** system state. Before it reaches **Released**, the order is visible only if its distribution channel matches the current Client Center site's distribution channel.
+
+Orders started in [New Order](new-order.md) are assigned the current site's distribution channel. This lets customers find their saved orders before they submit them.
+
+The rule applies to the **Orders** list, search results, filtered views, and direct links to order documents. Existing access rules and document type restrictions still apply. No new configuration is required for this rule.
+
+### Example: Orders from two channels
+
+A customer starts order 1001 on the Client Center site for the **Online** channel. As soon as the order is saved, it appears in **Orders**, even before submission, because its channel matches the site's channel.
+
+A sales representative creates order 1002 in ERP.net for the same customer on the **Phone Sales** channel. Because its channel does not match, the order is not visible on the **Online** site until it reaches **Released**. This example assumes both orders meet the existing access and document type requirements.
 
 ### Details
 
@@ -27,7 +41,7 @@ You can find the following information about each order in the table:
 
 ### Document types
 
-By default, the Orders page displays all order documents of all document types.
+By default, there is no document type restriction on the orders shown on this page.
 
 Administrators can optionally configure it to display only orders of a certain type. 
 
