@@ -33,3 +33,17 @@ The panel shows which products are assigned to the channel, not how many are in 
 Learn how to use it [HERE](https://docs.erp.net/webclient/introduction/how-to/functional-panels/products-distribution-channel.html)
 
 ![picture](distribchannel.png)
+
+## 4. Organize your products by "Brands"
+
+ERP.net now has a dedicated **Brands** directory, giving teams one place to maintain the brand information they use across their product portfolio.
+
+A product group tells you what a product is. A brand tells you the name it’s sold under. The new Brands directory lets you maintain each brand’s multilingual name, **logo**, and main manufacturer in one place. The optional Brand field in Products links each product to a shared brand record, so you don’t have to enter the same details separately for every product.
+
+This makes it easier to:
+- Find, filter, and select products by brand, even when they belong to different product groups.
+- Analyze sales and review your product portfolio by brand, alongside your existing product categories.
+- Reuse consistent brand information in product catalogs, reports, and integrations.
+
+<img width="1576" height="662" alt="image" src="https://github.com/user-attachments/assets/00370ff6-1162-47d1-990b-76ae28c8f14a" />
+
