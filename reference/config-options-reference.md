@@ -294,9 +294,12 @@ The options set for the database are visible in the Configurations navigator and
 
 ## 48. AllowBasicAuthForAllUsers
 
-* a. When this key has a value and this value is "1", all users can use basic authentication, regardless of their settings.
-* b.The user sets it manually
-* c.The key is introduced in version: 2023.
+* a. Starting with @@name version 27.1, the default is `0`. When the value is `0` or the key is absent, an internal user must have **Basic Authentication Allowed** enabled. A value of `1` skips the per-user check. The trusted application must be enabled and allow both Basic Authentication and internal-user impersonation in either case.
+* b. Administrators set this key manually in Configurations.
+* c. The key was introduced in version 2023.
+
+> [!WARNING]
+> Upgrading to @@name version 27.1 deletes this configuration key and clears **Basic Authentication Allowed** for all users and trusted applications. Integrations that use Basic Authentication will stop authenticating after the upgrade. Basic Authentication is deprecated and will be removed in a future release. Use OAuth 2.0.
 
 ## 49. Calendar/TimePresets
 

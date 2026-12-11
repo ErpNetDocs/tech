@@ -19,6 +19,9 @@ In addition, you can perform a variety of **[UI functions](ui-functions/index.md
 - **Users**
   - All user logins with assigned roles within the system.
 
+> [!WARNING]
+> Upgrading to @@name version 27.1 clears **Basic Authentication Allowed** for all users and trusted applications. Use OAuth 2.0 for integrations. For details, see the [configuration reference](../../../reference/config-options-reference.md#48-allowbasicauthforallusers).
+
 ## Setup 
 
 - **Domains**
