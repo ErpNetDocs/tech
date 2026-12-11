@@ -1,6 +1,6 @@
-# User Management 
+# User Management
 
-The User Management page is an administrative hub for a customer's users in the **Client Center**. It also allows registered users to be **added** into the Client Center with a specific access role, and existing ones to be **modified** or **removed** from it entirely.
+The **User Management** page lets you grant registered users access to a customer's data in **Client Center**, change their access settings, or revoke their access.
 
 The page is only visible to Client Center users with **[external access role](https://docs.erp.net/tech/modules/crm/sales/customers/external-access.html#roles)** **L80 - Admin** and above.
 
@@ -18,16 +18,33 @@ You can find the following information about each user in the table:
 * **Access Back (days)** - The maximum number of past days the user is allowed to view data to which their role grants them access.
 * **Notes** - Optional notes for the user.
 
+## Protected Owner role
+
+Starting with ERP.net version 27, **L90 - Owner** is protected in Client Center. The restriction applies to everyone, including users who already have the Owner role.
+
+In **User Management**, you cannot:
+
+- Add a user with the **L90 - Owner** role.
+- Assign **L90 - Owner** to an existing user.
+- Edit the access settings of a user who already has the **L90 - Owner** role, including changing their role or days back access.
+- Remove the Client Center access of a user who already has the **L90 - Owner** role.
+
+This restriction applies only within Client Center. If you need to manage Owner access, do so outside Client Center with the appropriate ERP.net permissions.
+
+### Example: Change access for an Admin and an Owner
+
+A customer has two users: Alex has **L90 - Owner** and Jordan has **L80 - Admin**. Alex can use **User Management** to set Jordan's days back access to 30 days without changing Jordan's role. Alex cannot promote Jordan to **L90 - Owner** or change their own days back access in Client Center: assigning the Owner role and editing existing Owner access are both blocked.
+
 ## Add user
 
-Users with roles Admins and Owners can add any **already registered** user into the Client Center.
+Admins and Owners can add **already registered** users to Client Center. Starting with version 27, they cannot assign **L90 - Owner** when adding a user.
 
 To learn how a new user account is registered and defined for a Client Center, read the **[following guide](https://docs.erp.net/tech/modules/crm/clientcenter/how-to/setup-a-new-user-account-v26.html)**.
 
-1. Click the **Add User** buttom.
-   
+1. Click **Add User**.
+
    ![pictures](pictures/user_management_adduser.png)
-   
+
 2. This will trigger a window where you need to provide the user's exact **email address**.
 
    ![pictures](pictures/user_add.png)
@@ -51,18 +68,13 @@ To learn how a new user account is registered and defined for a Client Center, r
 
 ### Actions
 
-You can change any of the details of an existing user with the help of the **Edit button**.
+Use **Edit** to change a user's access settings, such as their external access role or days back access. To revoke a user's access to the selected customer, use the **trash bin**. This removes the access for that customer; it does not delete the user account.
 
-This includes their external access role days back access setting.
-
-Alternatively, you may **remove** a user's access to the Client Center with the **trash bin**.
+Starting with version 27, these actions are subject to the [protected Owner role restrictions](#protected-owner-role).
 
 ![pictures](pictures/user_actions.png)
-
-Note that this action will only revoke the user's external access to the Client Center, not delete the actual user.
 
 ![pictures](pictures/user_delete_warning.png)
 
 > [!NOTE]
-> 
-> The screenshots taken for this article are from v26 of the platform.
+> The screenshots are from version 26 and do not show the Owner role restrictions introduced in version 27.
