@@ -7,7 +7,7 @@ The page is only visible to Client Center users with **[external access role](ht
 ![pictures](pictures/user_management_page_new.png)
 
 > [!NOTE]
-> User-to-customer relationships are sourced from the **[@@name External Access table](https://docs.erp.net/tech/modules/crm/sales/customers/external-access.html)**.
+> User-to-customer relationships are sourced from the [**Customers - External Access** table](../../sales/customers/external-access.md).
 
 ### Details
 
@@ -29,11 +29,11 @@ In **User Management**, you cannot:
 - Edit the access settings of a user who already has the **L90 - Owner** role, including changing their role or days back access.
 - Remove the Client Center access of a user who already has the **L90 - Owner** role.
 
-This restriction applies only within Client Center. If you need to manage Owner access, do so outside Client Center with the appropriate ERP.net permissions.
+This restriction applies only within Client Center. To assign or change the **L90 - Owner** role, a user with the appropriate ERP.net permissions can edit the **Role** field in the customer’s **External Access** panel in ERP.net. See [Grant and edit access](../../sales/customers/external-access.md#grant-and-edit-access) for the steps.
 
 ### Example: Change access for an Admin and an Owner
 
-A customer has two users: Alex has **L90 - Owner** and Jordan has **L80 - Admin**. Alex can use **User Management** to set Jordan's days back access to 30 days without changing Jordan's role. Alex cannot promote Jordan to **L90 - Owner** or change their own days back access in Client Center: assigning the Owner role and editing existing Owner access are both blocked.
+Alex has **L90 - Owner**, and Jordan has **L80 - Admin** for the same customer. If Jordan only needs access to billing documents, Alex can change Jordan's role to **L40 - Billing** in **User Management**. Alex cannot use that page to assign **L80 - Admin** back to Jordan or to promote Jordan to **L90 - Owner**. Alex also cannot edit their own access settings in Client Center because their current role is **L90 - Owner**.
 
 ## Add user
 
