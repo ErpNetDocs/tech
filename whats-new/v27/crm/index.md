@@ -30,6 +30,6 @@ Like the other three functional panels, users can click **+** to add a sales ore
 
 The panel shows which products are assigned to the channel, not how many are in stock.
 
-Learn how to use it for [HERE](https://docs.erp.net/webclient/introduction/how-to/functional-panels/products-distribution-channel.html)
+Learn how to use it [HERE](https://docs.erp.net/webclient/introduction/how-to/functional-panels/products-distribution-channel.html)
 
 ![picture](distribchannel.png)
