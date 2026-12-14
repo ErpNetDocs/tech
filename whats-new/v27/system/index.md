@@ -2,7 +2,7 @@
 
 This section introduces **new and improved ERP.net system capabilities** that are not limited to a particular client or business module. These features extend how the platform stores, connects, validates, and makes data available. Where relevant, each update also explains how you can use it in the Desktop and Web clients.
 
-## 1. Stored Attributes of Type Reference
+## 1. Stored attributes of type "Reference"
 
 Stored attributes now support a new **Reference** type. It lets you link a record to a specific record elsewhere in ERP.net—for example, to select a **Main customer** for a product.
 
@@ -20,7 +20,7 @@ Learn more from the dedicated page: [User-defined references](https://docs.erp.n
 
 ![picture](reference.png)
 
-## 2. Master Document Activation and Deactivation Dates for Document Routes
+## 2. Master document activation and deactivation dates for document routes
 
 Document routes now support two new optional fields: **Master Document Activation Date** and **Master Document Deactivation Date**.
 
@@ -34,7 +34,7 @@ The new fields are configured directly on the document route and work together w
 
 For configuration details, examples, and important considerations when changing existing routes, see [Route activation dates](../../../advanced/document-flow/route-activation-dates.md).
 
-## 3. System-Calculated Attributes: Total Line Amount and Amount To Pay 
+## 3. System-calculated qttributes: "Total line amount" and "Amount to pay"
 
 The **Total Line Amount** and **Amount To Pay** system-calculated attributes are being extended to **Invoice Orders, Receiving Orders, Purchase Invoices, and Offers (Total Line Amount only)**.
 
@@ -53,9 +53,9 @@ This enhancement makes financial figures easier to review when working with docu
 <br>
 
 
-## 4. Product Type Properties Now Available in Purchase Invoice Lines in the Web Client
+## 4. Product-type properties now vvailable in Purchase invoice lines in the Web client
 
-The Web Client now supports up to five custom properties in [Purchase invoice lines](https://docs.erp.net/model/entities/Logistics.Procurement.PurchaseInvoiceLines.html#linecustomproperty1), bringing functionality already available in the Desktop Client to the web interface.
+The Web client now supports up to five custom properties in [Purchase invoice lines](https://docs.erp.net/model/entities/Logistics.Procurement.PurchaseInvoiceLines.html#linecustomproperty1), bringing functionality already available in the Desktop Client to the web interface.
 
 These properties capture additional information about a specific purchase, such as a **project, cost center, or activity**. The product type determines which properties are relevant, helping users enter consistent information without searching through all custom properties available for purchase invoice lines. Where the accounting template is configured accordingly, these values can also be used to populate accounting analytics during posting.
 
@@ -83,13 +83,13 @@ This makes product-type-specific information easier to access and enter directly
 
 Learn more about [Stored Attributes](https://docs.erp.net/tech/advanced/stored-attributes/index.html)
 
-## 5. Global Layout Management Without Administrator Rights in the Desktop Client
+## 5. Global layout management access for non-administrators in the Desktop Client
 
 Users with the **Global Layout Manager** permission can now customize and save layouts for specific roles or all users in the Desktop Client, without requiring system administrator rights.
 
 This functionality is available for the home screen, single-record forms, and navigators.
 
-### Required Permissions
+### Required permissions
 
 In **Setup → Security → System Permissions**, assign the following permissions to the user:
 
@@ -98,13 +98,13 @@ In **Setup → Security → System Permissions**, assign the following permissio
 
 In the Desktop Client, the user must also set **User interface complexity** to **Advanced User** or **Super User**.
 
-### Customizing and Saving Layouts
+### Customize and save layouts
 
-On the **View** tab, select **Customize Current View** and make your changes.
+On the **View** tab, select **Customize current view** and make your changes.
 Then choose how to save the layout:
 
-- **For yourself:** Click **Save layout changes**.
-- **For a role or all users:** Select **More → Save current view as…**.
+- For yourself: Click _Save layout changes_.
+- For a role or all users: Select _More_ → _Save current view as…_.
   In the **Save Layout As** dialog, choose **Role** or **All users**.
   To save the layout under a specific name, select **Named Layout** and enter a name.
   Click **Save**.
