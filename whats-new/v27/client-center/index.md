@@ -29,7 +29,7 @@ For example, when an existing Owner hands over responsibility to a colleague wit
 
 Need to correct an order after placing it? In v27, customers can edit a submitted order from the order details in Client Center while it is still **Firm Planned**. For example, if they ordered 12 units but only need 10, they can update the original order instead of canceling it and placing a new one.
 
-![The Edit action in the order details in Client Center](pictures/edit-submitted-order-action.png)
+<p><img src="pictures/edit-submitted-order-action.png" alt="The Edit action in the order details in Client Center" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
 
 **Key capabilities:**
 
@@ -37,4 +37,4 @@ Need to correct an order after placing it? In v27, customers can edit a submitte
 - Replace a product on an existing line by entering the new product code.
 - Save changes without changing the order’s status. Editing is no longer available once the order is **Released**.
 
-![A submitted order in edit mode in Client Center, showing an editable quantity](pictures/edit-submitted-order.png)
+<p><img src="pictures/edit-submitted-order.png" alt="A submitted order in edit mode in Client Center, showing an editable quantity" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
