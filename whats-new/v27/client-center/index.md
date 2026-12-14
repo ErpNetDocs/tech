@@ -27,7 +27,9 @@ For example, when an existing Owner hands over responsibility to a colleague wit
 
 ### 3. Edit Submitted Orders Before Release
 
-Need to correct an order after placing it? In v27, customers can edit a submitted order from [**Orders**](../../../modules/crm/clientcenter/orders/orders.md) in Client Center while it is still **Firm Planned**. For example, if they ordered 12 units but only need 10, they can update the original order instead of canceling it and placing a new one.
+Need to correct an order after placing it? In v27, customers can edit a submitted order from the order details in Client Center while it is still **Firm Planned**. For example, if they ordered 12 units but only need 10, they can update the original order instead of canceling it and placing a new one.
+
+<!-- Screenshot (edit-submitted-order-action.png): The Edit action in the order details in Client Center. -->
 
 **Key capabilities:**
 
