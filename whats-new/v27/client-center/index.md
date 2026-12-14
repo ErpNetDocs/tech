@@ -24,3 +24,15 @@ In **User Management**, users can no longer:
 - Remove an existing Owner’s access.
 
 For example, when an existing Owner hands over responsibility to a colleague with the **L80 – Admin** role, the Owner cannot promote the colleague or remove their own Owner access in Client Center. Both changes must be made outside Client Center.
+
+### 3. Edit Submitted Orders Before Release
+
+Need to correct an order after placing it? In v27, customers can edit a submitted order from [**Orders**](../../../modules/crm/clientcenter/orders/orders.md) in Client Center while it is still **Firm Planned**. For example, if they ordered 12 units but only need 10, they can update the original order instead of canceling it and placing a new one.
+
+**Key capabilities:**
+
+- Change quantities or remove lines from an existing order.
+- Replace a product on an existing line by entering the new product code.
+- Save changes without changing the order’s status. Editing is no longer available once the order is **Released**.
+
+<!-- Screenshot (edit-submitted-order.png): A submitted order in edit mode in Client Center, showing an editable quantity. -->
