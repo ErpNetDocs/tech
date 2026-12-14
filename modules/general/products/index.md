@@ -10,7 +10,8 @@ Product’s definition includes the information required for specific business p
 - product name; 
 - part number; 
 - product type; 
-- measurement unit; 
+- measurement unit;
+- brand;
 - costing currency and others. 
 
 Different panels can also be visualized in the product’s definition, allowing the user to have access to all of the product related information such as [product dimensions](https://docs.erp.net/tech/modules/general/products/product-dimensions/index.html?q=product%20dimensions), current stock holds, serial numbers, lots, product prices and others.  
