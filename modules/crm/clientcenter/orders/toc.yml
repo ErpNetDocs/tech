@@ -2,6 +2,7 @@
   href: index.md
 - name: Orders
   href: orders.md
+- name: Edit a submitted order before release
+  href: edit-submitted-order.md
 - name: New Order
   href: new-order.md
-  
