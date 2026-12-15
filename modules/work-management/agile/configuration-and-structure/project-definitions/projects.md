@@ -58,6 +58,12 @@ The **Marketing Projects** group may include projects such as **Website Redesign
 
 ![Project Group Association](pictures/group-association.png)
 
+### Project dates
+
+Use **Start Date** to record when the project begins and **Target End Date** to set the planned completion date. Use **Actual End Date** to record when the project actually ends.
+
+All three dates are optional and are not shown in the default Project form layout.
+
 
 ### WIP (work-in-progress) Limits
 
