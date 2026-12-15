@@ -29,3 +29,9 @@ Agile PM now lets teams record who is involved in a project and what role they p
 Teams can record each stakeholder’s interest, influence, and attitude to decide who to involve in decisions and who to keep informed. Involving the right people early helps teams spot differences in expectations before they lead to rework.
 
 For more information, see [Project stakeholders](../../../modules/work-management/agile/configuration-and-structure/project-definitions/projects.md#project-stakeholders) and [Stakeholder Roles](../../../modules/work-management/agile/configuration-and-structure/project-definitions/stakeholder-roles.md).
+
+### 4. Project start and end dates
+
+Projects now have three optional fields: **Start Date**, **Target End Date**, and **Actual End Date**. Project managers can compare target and actual end dates to see which projects finished on time and use that information to plan future projects.
+
+For more information, see [Projects](../../../modules/work-management/agile/configuration-and-structure/project-definitions/projects.md).
