@@ -81,6 +81,15 @@ Users can now upload images directly to dedicated image fields in the ERP.net We
 |9| User-defined business rule icon | `Sys_User_Business_Rules` | `Icon` ([docs.erp.net](https://docs.erp.net/model/tables/Sys_User_Business_Rules.html)) |
 |10| Business process diagram thumbnail | `Wf_Processes` | `Thumbnail` ([docs.erp.net](https://docs.erp.net/model/tables/Wf_Processes.html)) |
 
+**Quick guide on how to upload an image**
+
+To upload an image, open the record in the ERP.net Web Client, choose **Edit**, select a file in the image field, and save. For product photos, use the product’s **Pictures** panel to add a photo or replace one on an existing row.
+
+| Where | How it would work |
+|---|---|
+| **Record form** | Open the record, choose **Edit**, select a file in the image field, and **Save**. This is the clearest route for a product group image or a brand logo. |
+| **Row panel** | For product photos, open the product’s **Pictures** panel, add or edit a photo row, select the file in its `Picture` field, and save. The photo belongs to that row, not to a single image field on the product itself. |
+| **Navigator** | Upload from the image cell without opening the record, **if** that column has an upload control. 
 
 
 
