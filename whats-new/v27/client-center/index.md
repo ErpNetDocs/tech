@@ -14,17 +14,17 @@ The available views and order creation behavior automatically adapt to whether t
 
 **Key capabilities:**
 
-- A new Ship to field in New Order. Both Customer and Ship to are automatically populated based on the selected customer, without the need for manual selection.
+- A new **Ship to** field in **New Order**. Both **Customer** and **Ship to** are read-only fields, automatically populated based on the current customer context. To place an order for delivery to a specific location, the user must be working in the context of that location.
 
   <p><img src="pictures/ship-to-new-order.png" alt="New Order with Customer and Ship to filled in automatically" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
 
-- Separate Orders and Shipping views, allowing customers to review orders placed for them or orders assigned to them for delivery.
+- Separate **Orders** and **Shipping** views, allowing customers to review orders placed for them or orders assigned to them for delivery.
 
   <p><img src="pictures/ship-to-orders-shipping.png" alt="The Shipping view for the selected customer in Client Center" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
 
-- A new Shipping Due Payments view for outstanding payments related to deliveries to the selected customer.
+- A new **Shipping Due Payments** view for outstanding payments related to deliveries to the selected customer.
 
-- A new Shipping Payment History view for reviewing payments related to those deliveries.
+- A new **Shipping Payment History** view for reviewing payments related to those deliveries.
 
   <p><img src="pictures/ship-to-billing-views.png" alt="Billing showing Shipping Due Payments and Shipping Payment History" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
 
