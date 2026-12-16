@@ -2,9 +2,7 @@
 
 The @@webclientfull is the web-based user interface of the ERP.net business-management platform. It is one of the primary ways to access and interact with all the modules inside the ERP.net system—such as CRM, financials, inventory, production and more.
 
-## Notable features
-
-### ⭐ A new way to set Default values
+### ⭐ 1. A new way to set Default values
 
 We have added a new table and entity, [Entity Attribute Default Values](https://docs.erp.net/model/entities/Systems.Core.EntityAttributeDefaultValues.html), for storing default values for fields. This is now the **preferred approach** for creating default values. Values configured through the new approach can be applied in both the **Desktop Client** and the **Web Client**.
 
@@ -58,13 +56,30 @@ Learn how to use the new entity from [HERE](https://docs.erp.net/webclient/intro
 
 Learn more technical information [HERE](https://docs.erp.net/tech/advanced/concepts/default-value.html)
 
-## Other features
-
-### 1. Search box for all list fields
+### 2. Search box for all list fields
 
 Finding values in dropdown lists is now easier. Whenever you open a dropdown list using the **chevron**, a search box is now immediately available and ready for typing. Whether you need to find a Customer, a Responsible person, or a Product, just insert some key symbols into the Search box and the results will be filtered. This improvement is available consistently throughout the Web Client, helping you find and select values faster—regardless of the list size.
 
 ![picture](./pictures/searchbox.png)
+
+### 3. Upload images directly to records in WEB Client
+
+Users can now upload images directly to dedicated image fields in the ERP.net Web Client. For example, users will be able to add a product photo, a product group image, or a brand logo from the corresponding record, without switching to the desktop client for that upload.
+
+**Tables and image fields**
+
+| No| Record or image type | SQL table | SQL column(s) |
+|---|---|---|---|
+|1| Product photos | `Gen_Product_Pictures` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Product_Pictures.html)) |
+|2| Product group image | `Gen_Product_Groups` | `Picture` ([raw.githubusercontent.com](https://raw.githubusercontent.com/ErpNetDocs/model/master/tables/Gen_Product_Groups.md)) |
+|3| Brand logo | `Gen_Brands` | `Logo` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Brands.html)) |
+|4| Product catalog logo and background | `Gen_Product_Catalogs` | `Logo`, `Background_Image` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Product_Catalogs.html)) |
+|5| Party photos and logos | `Gen_Party_Pictures` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Party_Pictures.html)) |
+|6| Image stored as a custom property value | `Gen_Property_Values` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Property_Values.html)) |
+|7| Image for an allowed custom property value | `Gen_Property_Allowed_Values` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Property_Allowed_Values.html)) |
+|8| Personal data processing consent image | `Pdm_Processing_Consents` | `Consent_Image` ([docs.erp.net](https://docs.erp.net/model/tables/Pdm_Processing_Consents.html)) |
+|9| User-defined business rule icon | `Sys_User_Business_Rules` | `Icon` ([docs.erp.net](https://docs.erp.net/model/tables/Sys_User_Business_Rules.html)) |
+|10| Business process diagram thumbnail | `Wf_Processes` | `Thumbnail` ([docs.erp.net](https://docs.erp.net/model/tables/Wf_Processes.html)) |
 
 
 
