@@ -1,7 +1,5 @@
 - name: Overview
   href: index.md
-- name: Primary and ship-to customers
-  href: primary-and-ship-to-customers.md
 - name: Orders
   href: orders/toc.yml
   topicHref: orders/index.md
