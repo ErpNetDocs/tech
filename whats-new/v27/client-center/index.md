@@ -32,6 +32,8 @@ Invoices remain associated with the primary customer and are not accessible to c
 
 For example, a retail chain can manage its orders and payments at company level, while individual stores can place orders and review delivery-related information for their own location.
 
+For configuration details and an example, see [Primary and ship-to customers](../../../modules/crm/clientcenter/index.md#primary-and-ship-to-customers).
+
 ## Other features
 
 ### 1. Order visibility before release
