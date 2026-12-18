@@ -158,9 +158,9 @@ The table shows how the customer configuration affects the views. [Role-based ac
 
 ### Example: A head office and a delivery location
 
-Lumira Trade manages orders and invoices centrally. Its Sofia location is configured as a ship-to customer only. With the appropriate access, a user logged in as **Lumira Trade, Sofia Location** can review orders for delivery to that location in **Shipping** and review related payments in the shipping payment views. **Invoices** remains visible in the menu but cannot be opened from that customer context. A user with billing access to the head office can select the primary customer to review its invoices.
+Lumira Trade manages orders and invoices centrally. Its Sofia location is configured as a ship-to customer only. With the appropriate access, a user logged in as **Lumira Trade, Sofia Location** can review orders for delivery to that location in **Shipping** and review related payments in the shipping payment views. **Invoices** remains visible in the menu but cannot be opened from that customer context. A user with billing access to the head office can log in as the primary customer to review its invoices.
 
-> **Screenshot to add before publishing:** `pictures/cc-ship-to-location-menu.png` — show **Lumira Trade, Sofia Location** selected, with **Shipping** and the disabled **Invoices** item visible in the menu. Replace this reminder with the screenshot.
+![Client Center showing Shipping Due Payments for Lumira Trade, Sofia Location, with Invoices disabled](pictures/cc-ship-to-location-menu.png)
 
 ### Why New Order shows the delivery location in both fields
 
