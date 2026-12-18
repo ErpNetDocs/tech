@@ -132,6 +132,29 @@ If the user has access only to a single customer, this pop-up will not appear an
 > - **Cancel** already issued sales orders before they're finalized. <br>
 > - **Download** orders and invoices as PDF files. 
 
+## Primary and ship-to customers
+
+Starting with ERP.net version 27, the customer selected in Client Center determines which order and billing views are available and how [New Order](orders/new-order.md) is filled in.
+
+- The **primary customer** is the customer the order is placed for. It appears in the **Customer** field and is the customer associated with the invoice.
+- The **ship-to customer** is the recipient of the delivery. It appears in the **Ship to** field.
+
+The **Allow Use As Primary Customer** and **Allow Use As Ship To Customer** settings on the [customer record](../sales/definitions/define-customers.md#most-common-fields) determine which roles the selected customer can serve.
+
+| Selected customer | Views under Orders | Views under Billing |
+| --- | --- | --- |
+| Primary only | **Orders** | **Invoices**, **Due Payments**, **Payment History** |
+| Ship-to only | **Shipping** | **Shipping Due Payments**, **Shipping Payment History**; **Invoices** is visible but disabled |
+| Primary and ship-to | **Orders** and **Shipping** | **Invoices**, **Due Payments**, **Payment History**, **Shipping Due Payments**, **Shipping Payment History** |
+
+The table shows how the customer configuration affects the views. [Role-based access](#role-based-access) and [website settings](reference.md) still apply.
+
+### Example: A head office and a delivery location
+
+Lumira Trade manages orders and invoices centrally. Its Sofia location is configured as a ship-to customer only. With the appropriate access, a user who selects **Lumira Trade, Sofia Location** can review orders for delivery to that location in **Shipping** and review related payments in the shipping payment views. **Invoices** remains visible in the menu but cannot be opened from that customer context. A user with billing access to the head office can select the primary customer to review its invoices.
+
+> **Screenshot to add before publishing:** `pictures/cc-ship-to-location-menu.png` — show **Lumira Trade, Sofia Location** selected, with **Shipping** and the disabled **Invoices** item visible in the menu. Replace this reminder with the screenshot.
+
 ## Explore the Client Center
 
 * **[Orders](https://docs.erp.net/tech/modules/crm/clientcenter/orders/index.html)**
@@ -143,4 +166,4 @@ If the user has access only to a single customer, this pop-up will not appear an
 
 > [!NOTE]
 > 
-> The screenshots taken for this article are from v.26 of the platform.
+> The screenshots outside the Primary and ship-to customers section are from v.26 of the platform.
