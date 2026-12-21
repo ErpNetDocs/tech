@@ -43,3 +43,13 @@ Teams can now define their own **Activity Types** to describe the work they do. 
 This helps project managers see how time is spent across different kinds of work and distinguish billable from non-billable hours when reviewing time for client invoicing.
 
 For more information, see [Time tracking](../../../modules/work-management/agile/advanced-features/time-tracking.md) and [Activity Types](../../../modules/work-management/agile/configuration-and-structure/project-definitions/activity-types.md).
+
+### 6. Easier navigation in case hierarchies
+
+During project reviews, teams can now scan the **Case Hierarchy** panel to see what kind of Case each item is and where it stands, without opening Cases one by one. The icon next to each Case combines its category icon with a colored badge for its current system state.
+
+The category icon is selected in the **Case Category** definition, where the **Icon** dropdown previews the available icons. On the **Case** form, colored icons also appear next to the visible system state labels in the status bar, making the workflow stages easier to distinguish.
+
+The **Show closed cases** option in the **Case Hierarchy** panel menu makes large hierarchies easier to scan. Turning it off hides closed Cases and their entire branches.
+
+For more information, see [Case Hierarchy panel](../../../modules/work-management/agile/cases/relationships-and-hierarchy.md#case-hierarchy-panel), [Category details](../../../modules/work-management/agile/configuration-and-structure/main-setup/case-categories.md#category-details), and [System States](../../../modules/work-management/agile/cases/workflow-states.md#system-states).
