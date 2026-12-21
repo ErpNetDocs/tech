@@ -1,8 +1,8 @@
 ## Activity Types
 
-Activity Types provide a consistent way to describe the work performed on a project. Examples include **Analysis**, **Development**, **Configuration**, **Meetings**, **Testing**, etc.
+Activity Types provide a consistent way to describe the work performed. Examples include **Analysis**, **Development**, **Configuration**, **Meetings**, **Testing**, etc.
 
-When logging time, use an Activity Type to indicate what work was done. For details, see [Time tracking](../../advanced-features/time-tracking.md).
+When logging time against a Case, use an Activity Type to indicate what work was done. For details, see [Time tracking](../../advanced-features/time-tracking.md).
 
 ![Activity Types](pictures/activity-types.png)
 
