@@ -2,6 +2,38 @@
 
 This page summarizes the Client Center changes in ERP.net v.27.
 
+## Notable features
+
+### 1. Support for Primary and Ship-to Customers
+
+Managing orders and payments can be challenging for businesses operating across multiple locations, especially when some users work at company level and others at individual store or branch level.
+
+In v.27, Client Center introduces support for primary and ship-to customers, making it easier to manage orders, deliveries, and related payments within the appropriate customer context.
+
+The available views and order creation behavior automatically adapt to whether the customer selected in Client Center can be used as a primary customer, a ship-to customer, or both.
+
+**Key capabilities:**
+
+- A new **Ship to** field in **New Order**. Both **Customer** and **Ship to** are read-only fields, automatically populated based on the current customer context. To place an order for delivery to a specific location, the user must be working in the context of that location.
+
+  <p><img src="pictures/ship-to-new-order.png" alt="New Order with Customer and Ship to filled in automatically" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
+
+- Separate **Orders** and **Shipping** views, allowing customers to review orders placed for them or orders assigned to them for delivery.
+
+  <p><img src="pictures/ship-to-orders-shipping.png" alt="The Shipping view for the selected customer in Client Center" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
+
+- A new **Shipping Due Payments** view for outstanding payments related to deliveries to the selected customer.
+
+- A new **Shipping Payment History** view for reviewing payments related to those deliveries.
+
+  <p><img src="pictures/ship-to-billing-views.png" alt="Billing showing Shipping Due Payments and Shipping Payment History" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
+
+Invoices remain associated with the primary customer and are not accessible to customers configured exclusively as ship-to customers.
+
+For example, a retail chain can manage its orders and payments at company level, while individual stores can place orders and review delivery-related information for their own location.
+
+For configuration details and an example, see [Primary and ship-to customers](../../../modules/crm/clientcenter/index.md#primary-and-ship-to-customers).
+
 ## Other features
 
 ### 1. Order visibility before release
