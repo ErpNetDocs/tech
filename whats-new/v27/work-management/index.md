@@ -35,3 +35,11 @@ For more information, see [Project stakeholders](../../../modules/work-managemen
 Projects now have three optional fields: **Start Date**, **Target End Date**, and **Actual End Date**. Project managers can compare target and actual end dates to see which projects finished on time and use that information to plan future projects.
 
 For more information, see [Projects](../../../modules/work-management/agile/configuration-and-structure/project-definitions/projects.md).
+
+### 5. Activity types and billable time in Agile PM
+
+Teams can now define their own **Activity Types** to describe the work they do. When logging time against a Case, users can select one of the configured types and indicate whether the entry is **Billable**.
+
+This helps project managers see how time is spent across different kinds of work and distinguish billable from non-billable hours when reviewing time for client invoicing.
+
+For more information, see [Time tracking](../../../modules/work-management/agile/advanced-features/time-tracking.md) and [Activity Types](../../../modules/work-management/agile/configuration-and-structure/project-definitions/activity-types.md).
