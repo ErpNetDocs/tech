@@ -12,4 +12,8 @@ Each Stakeholder Role requires a name. An optional description can explain when 
 
 A role is active by default. Its active status indicates whether the role is currently available for use.
 
+**Configuration path:** *Stakeholder Role definition → General panel → Name and Description* *fields*\
+*Display panel name:* `General`\
+*System panel name:* `Stakeholder Role`
+
 ![Stakeholder Role Form](pictures/stakeholder-role-form.png)
