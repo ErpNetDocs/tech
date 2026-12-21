@@ -301,6 +301,7 @@ The options set for the database are visible in the Configurations navigator and
 > [!WARNING]
 > Upgrading to @@name version 27.1 deletes this configuration key and clears **Basic Authentication Allowed** for all users and trusted applications. Integrations that use Basic Authentication will stop authenticating after the upgrade. Basic Authentication is deprecated and will be removed in a future release. Use OAuth 2.0.
 
+
 ## 49. Calendar/TimePresets
 
 * a. When this key hasa  value and conforms to the format below, it overrides the time presets in the [calendar control](https://docs.erp.net/webclient/introduction/my-apps/calendar.html#time-presets).
@@ -577,4 +578,10 @@ If you need to analyze the data, you may use Python code.
 - b.The user sets it manually.
 
 * c.The key is introduced in version: 27.
+
+## 79. Documents/UseLineProductType
+
+* a.*This key is used to choose ProductType from documents line when the product type is diferent from ProductsProductType. When LineProductType is null, the ProductType is ProductsProductType*
+* b.Action: When the key has a value and this value is "1", the new method is applied. In all other cases, the old method is applied.
+* c.The user sets it manually.
 
