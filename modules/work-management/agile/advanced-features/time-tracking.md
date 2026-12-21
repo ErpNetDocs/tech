@@ -58,6 +58,7 @@ Users can add time entries manually or edit existing ones. @@name also closes ru
   * **Billable** — indicates whether the time recorded in this entry is billable.
 
   ![Time Entry Form](pictures/time-entry2.png)
+  
 * **Automatic closure**\
   A system job named **"Complete unfinished time entries"** (`J38458`) is automatically created in the system. It runs nightly and completes time entries whose **Date is at least one day old**, by setting their **End Time** field to 23:59.
 
