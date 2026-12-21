@@ -579,7 +579,7 @@ If you need to analyze the data, you may use Python code.
 
 * c.The key is introduced in version: 27.
 
-## 79. Documents/UseLineProductType
+## 79. /Documents/UseLineProductType
 
 * a.*This key is used to choose ProductType from documents line when the product type is diferent from ProductsProductType. When LineProductType is null, the ProductType is ProductsProductType*
 * b.Action: When the key has a value and this value is "1", the new method is applied. In all other cases, the old method is applied.
