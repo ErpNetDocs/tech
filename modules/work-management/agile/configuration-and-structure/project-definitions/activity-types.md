@@ -6,12 +6,14 @@ When logging time, use an Activity Type to indicate what work was done. For deta
 
 ![Activity Types](pictures/activity-types.png)
 
-### Configuration
-
-Define Activity Types in **Agile Projects > Definitions**. You can reuse the same definitions across projects.
+### Creating an Activity Type
 
 Each Activity Type requires a unique code and a name. Use the optional description to clarify when to select it.
 
 Enable **Billable by Default** if work of this type is normally billable. This setting is off by default.
+
+**Configuration path:** *Activity Type definition → General panel → Code, Name, Description and Billable by Default* *fields*\
+*Display panel name:* `General`\
+*System panel name:* `Activity Type`
 
 ![Activity Type Form](pictures/activity-type-form.png)
