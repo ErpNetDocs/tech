@@ -136,3 +136,11 @@ A document's state and its permissions are separate checks: **New** generally al
 If a user belongs to multiple groups, check all of them: a permission may be granted through another group.
 
 See [Security](https://info.erp.net/information/system-information/security.html).
+
+## Restricted parent and linked documents
+
+If you have permission to edit a document or change its state, lack of access to its existing parent does not, by itself, block the operation. The parent link remains unchanged, and you do not gain access to the parent. In the Document Flow panel, a padlock and the label “Inaccessible document” indicate that a linked document exists without revealing its details.
+(Applies to WEB Client scenarios)
+
+<img width="1811" height="323" alt="image" src="https://github.com/user-attachments/assets/e445b25b-bfe3-4917-92e7-3d8c880d337e" />
+
