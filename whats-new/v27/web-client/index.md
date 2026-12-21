@@ -70,16 +70,16 @@ Users can now upload images directly to dedicated image fields in the ERP.net We
 
 | No| Record or image type | SQL table | SQL column(s) |
 |---|---|---|---|
-|1| Product photos | `Gen_Product_Pictures` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Product_Pictures.html)) |
-|2| Product group image | `Gen_Product_Groups` | `Picture` ([raw.githubusercontent.com](https://raw.githubusercontent.com/ErpNetDocs/model/master/tables/Gen_Product_Groups.md)) |
-|3| Brand logo | `Gen_Brands` | `Logo` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Brands.html)) |
-|4| Product catalog logo and background | `Gen_Product_Catalogs` | `Logo`, `Background_Image` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Product_Catalogs.html)) |
-|5| Party photos and logos | `Gen_Party_Pictures` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Party_Pictures.html)) |
-|6| Image stored as a custom property value | `Gen_Property_Values` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Property_Values.html)) |
-|7| Image for an allowed custom property value | `Gen_Property_Allowed_Values` | `Picture` ([docs.erp.net](https://docs.erp.net/model/tables/Gen_Property_Allowed_Values.html)) |
-|8| Personal data processing consent image | `Pdm_Processing_Consents` | `Consent_Image` ([docs.erp.net](https://docs.erp.net/model/tables/Pdm_Processing_Consents.html)) |
-|9| User-defined business rule icon | `Sys_User_Business_Rules` | `Icon` ([docs.erp.net](https://docs.erp.net/model/tables/Sys_User_Business_Rules.html)) |
-|10| Business process diagram thumbnail | `Wf_Processes` | `Thumbnail` ([docs.erp.net](https://docs.erp.net/model/tables/Wf_Processes.html)) |
+|1| Product photos | `Gen_Product_Pictures` | [`Picture`](https://docs.erp.net/model/tables/Gen_Product_Pictures.html) |
+|2| Product group image | `Gen_Product_Groups` | [`Picture`](https://docs.erp.net/model/entities/General.Products.ProductGroups.html#picture) |
+|3| Brand logo | `Gen_Brands` | [`Logo`](https://docs.erp.net/model/tables/Gen_Brands.html) |
+|4| Product catalog logo and background | `Gen_Product_Catalogs` | [`Logo`, `Background_Image`](https://docs.erp.net/model/tables/Gen_Product_Catalogs.html) |
+|5| Party photos and logos | `Gen_Party_Pictures` | [`Picture`](https://docs.erp.net/model/tables/Gen_Party_Pictures.html) |
+|6| Image stored as a custom property value | `Gen_Property_Values` | [`Picture`](https://docs.erp.net/model/tables/Gen_Property_Values.html) |
+|7| Image for an allowed custom property value | `Gen_Property_Allowed_Values` | [`Picture`](https://docs.erp.net/model/tables/Gen_Property_Allowed_Values.html) |
+|8| Personal data processing consent image | `Pdm_Processing_Consents` | [`Consent_Image`](https://docs.erp.net/model/tables/Pdm_Processing_Consents.html) |
+|9| User-defined business rule icon | `Sys_User_Business_Rules` | [`Icon`](https://docs.erp.net/model/tables/Sys_User_Business_Rules.html) |
+|10| Business process diagram thumbnail | `Wf_Processes` | [`Thumbnail`](https://docs.erp.net/model/tables/Wf_Processes.html) |
 
 **Quick guide on how to upload an image**
 
@@ -91,6 +91,18 @@ To upload an image, open the record in the ERP.net Web Client, choose **Edit**, 
 | **Row panel** | For product photos, open the product’s **Pictures** panel, add or edit a photo row, select the file in its `Picture` field, and save. The photo belongs to that row, not to a single image field on the product itself. |
 | **Navigator** | Upload from the image cell without opening the record, **if** that column has an upload control. 
 
+### ⭐ 4. Edit documents even when their parent is restricted
 
+The following system modification refers to users with restricted access to entities and or documents that are Parent documents of the current object.
+
+Previously, a parent document you didn’t have permission to view could prevent you from saving changes or changing the state of a document you were authorized to update—even if you hadn’t changed the parent link.
+
+Now, you can save changes and change the document’s state without removing the parent link or gaining access to the parent.
+
+In the **Document Flow** panel, a **padlock icon** and the label **“Inaccessible document”** let you know that a linked document exists but you don’t have permission to view it. Its details remain hidden, and the rest of the document flow is still available.
+
+The Parent documents appear as a system message _"#Error: You don't have access to entity ..."_ in the dedicated field, and in the navigator lines.
+
+<img width="1912" height="989" alt="image" src="https://github.com/user-attachments/assets/d942ef62-56d6-4e25-8b35-5153f9021950" />
 
 
