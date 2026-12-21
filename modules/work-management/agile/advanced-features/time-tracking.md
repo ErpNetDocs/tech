@@ -1,15 +1,13 @@
 ---
 uid: time-tracking
 ---
-
 ## Time tracking
 
 The **Time tracking** feature in @@name's **Agile PM** module enables precise recording of the time employees spend working on individual Cases. This functionality supports:
 
-- **Workforce management and accountability**
-- **Analysis of workloads and identification of time-intensive Case types**
-- **Calculation of project costs based on invested work hours**
-
+* **Workforce management and accountability**
+* **Analysis of workloads and identification of time-intensive Case types**
+* **Calculation of project costs based on invested work hours**
 
 ### Starting and stopping the timer
 
@@ -20,7 +18,6 @@ Time tracking is always initiated from the **Case form**. A timer button appears
 Once tracking is active, the session can be stopped either from the **Case form where the timer was started** or from the **navigation bar**, via the timer icon and its dropdown menu. This design allows users to stop the timer regardless of where they are in the system. For example, if they have navigated away from the Case while continuing work, there's no need to return to the original Case form just to end the session.
 
 ![Stop Timer](pictures/stop-timer.png)
-
 
 ### Timer menu
 
@@ -42,25 +39,29 @@ The timer icon in both the **Case form** and the **navigation bar** includes a d
   
   - **View timesheet** – shows all time entries for the current user for today.
 
+
 These menu options help users manage their time tracking efficiently without leaving their current context, ensuring flexibility and accuracy in daily work reporting.
 
 ![Timer Menu](pictures/timer-menu.png)
 
-
 ### Managing Time Entries
 
-To maintain accuracy and flexibility in time tracking, the system supports both manual adjustments and automated mechanisms for handling time entries.
+Users can add time entries manually or edit existing ones. @@name also closes running time entries automatically in certain situations.
 
-- **Manual adjustments**  
-  Users can manually edit the **start** and **end** times of any time entry. They can also change the **related Case**, in case the time was logged against the wrong item.  
-  This is useful when the timer was started or stopped too early or too late, when the entry needs to reflect work done outside real-time logging, or when it was linked to the wrong Case.
+* **Adding and editing time entries**
+
+  If you worked on a Case without using the timer, you can add a time entry manually. Select the Case and the user whose time you are recording, then enter the start and end times. To correct an existing entry, edit its start or end time, related Case, or user.
+
+  When adding or editing an entry, you can also specify:
+
+  * **Activity Type** (optional) — describes the work performed, such as **Development** or **Testing**. For information on defining activity types, see [Activity Types](../configuration-and-structure/project-definitions/activity-types.md).
+  * **Billable** — indicates whether the time recorded in this entry is billable.
 
   ![Time Entry Form](pictures/time-entry.png)
-
-- **Automatic closure**  
+* **Automatic closure**\
   A system job named **"Complete unfinished time entries"** (`J38458`) is automatically created in the system. It runs nightly and completes time entries whose **Date is at least one day old**, by setting their **End Time** field to 23:59.
 
-This ensures that time entries do not remain open indefinitely and helps maintain accurate reporting.  
+This ensures that time entries do not remain open indefinitely and helps maintain accurate reporting.\
 The job runs automatically but can also be executed manually when needed — for example, to immediately close older entries left open by mistake.
 
 *Detailed information about the job can be found here: [J38458 Complete unfinished time entries](/advanced/jobs/J38458.md)*
@@ -74,10 +75,10 @@ One of the key tools in these reports is the calculated field **Duration Hours**
 
 This helps managers to:
 
-- Analyze effort distribution
-- Identify time-intensive work
-- Evaluate performance
-- Calculate project costs based on actual hours worked
+* Analyze effort distribution
+* Identify time-intensive work
+* Evaluate performance
+* Calculate project costs based on actual hours worked
 
 This flexible reporting view supports informed decision-making, promotes transparency, and improves planning accuracy across Agile teams.
 
