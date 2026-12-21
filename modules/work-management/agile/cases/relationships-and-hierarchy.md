@@ -29,10 +29,8 @@ This ensures consistency across sub-cases, reduces manual input, and streamlines
 
 The **Case Hierarchy** panel displays related Cases as a tree based on their **Parent** links. The tree starts with the top-level Case. The panel is available from the side menu of both the Case navigator and the Case form.
 
-The combined icon next to each Case shows its category and current system state without requiring you to select the Case. The main icon represents the category, and the smaller colored badge represents the system state. If no category icon is configured, a generic icon is displayed. Selecting a Case shows additional details, such as its assignee, milestone, and priority.
+The combined icon next to each Case shows its category and current system state without requiring you to select the Case. The main icon represents the [Case Category](../configuration-and-structure/main-setup/case-categories.md#category-details), and the smaller colored badge indicates the current [System State](workflow-states.md#system-states).
 
 **Show closed cases** is enabled by default in the panel menu. When this option is off, the panel hides each closed Case and its entire branch, including any subcases that are not closed.
 
  ![Hierarchy Panel](pictures/case-hierarchy2.png)
-
-
