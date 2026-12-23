@@ -12,7 +12,7 @@ For each group, the values of **Quantity, QuantityBase, and StandardQuantity** f
 
 A separate Inventory Reconciliation line is still created and linked for every processed Warehouse Transaction. One line carries the calculated group totals, while the remaining linked lines contain zero quantities. These zero-value lines keep the corresponding Warehouse Transactions marked as already processed, so they are not included again in a later transfer.
 
-The function can be used for reconciliation adjustments created through different WMS processes, including **Planned Reconciliation** and **Quick Reconcile**.
+The function can be used for reconciliation adjustments created through different WMS processes, including **Planned Reconciliation** and **Quick Reconcile**..
 
 See:
 - [Planned Reconcile](https://docs.erp.net/tech/modules/logistics/wms/planned-reconcile/index.html)
