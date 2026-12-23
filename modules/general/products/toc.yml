@@ -24,4 +24,6 @@
 - name: How to
   href: how-to/toc.yml
   topicHref: how-to/index.md
+- name: "Product types by enterprise company"
+  href: "product-types-by-enterprise-company.md"
   
