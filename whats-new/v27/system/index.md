@@ -110,3 +110,13 @@ Then choose how to save the layout:
   Click **Save**.
 
 ![Save Layout As dialog with All users selected](save-layout-as.png)
+
+## 6. Sign in with a passkey
+
+You can now sign in to @@erpnet with your device PIN, face, fingerprint or a security key. Create a passkey when offered during sign-in or go to **Profile** > **Security** > **Passkeys**.
+
+Next time, select **PIN, face or fingerprint** on the ID site.
+
+![The passkey option on the sign-in page](../../../advanced/security/authentication/pictures/passkey-sign-in.svg)
+
+See [Sign in with a passkey](../../../advanced/security/authentication/passkeys.md) to set up a passkey, use it on another device or change when your browser asks for it.

@@ -1,5 +1,7 @@
 ﻿- name: Overview
   href: index.md
+- name: Sign in with a passkey
+  href: passkeys.md
 - name: Sign in with Microsoft Entra ID
   href: azuread.md
 - name: Sign in with Google

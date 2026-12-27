@@ -2,5 +2,7 @@
   href: index.md
 - name: Invite a user to a WEB instance
   href: invite-a-user.md
+- name: Sign in with a passkey
+  href: ../../../../advanced/security/authentication/passkeys.md
 - name: Account recovery
   href: https://info.erp.net/information/erp-net-id/account-recovery.html

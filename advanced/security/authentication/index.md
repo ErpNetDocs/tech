@@ -1,13 +1,20 @@
 ﻿# Authentication
 
-Administrators can configure external providers so users can sign in to applications through the @@erpnet ID site.
+The sign-in options on the @@erpnet ID site depend on your instance settings and the application you open.
 
-- Use Microsoft work or school accounts. [Set up Microsoft Entra ID](azuread.md).
-- Use Google accounts. [Set up Google sign-in](google.md).
+| Sign-in method | How to sign in |
+| --- | --- |
+| [Passkey](passkeys.md) | Select **PIN, face or fingerprint** and confirm on your device or security key. |
+| Password | Enter your username or email and your @@erpnet password. |
+| Microsoft Entra ID | Use your Microsoft work or school account. |
+| Google | Use your Google account. |
+| Global ERP.net | Select **Sign in with Global ERP.net** and use your global account. See [Instance and Global ERP.net passkeys](passkeys.md#global-passkeys). |
+
+Administrators can [set up Microsoft Entra ID](azuread.md) or [set up Google sign-in](google.md) for their instance.
 
 ## Account creation
 
-@@erpnet can sign in an existing active user or create a user on the first sign-in, depending on the provider's **Auto Create Account** setting. New provider records default to **Not Allowed**.
+A passkey belongs to an existing account. For sign-in through an external provider, the provider's **Auto Create Account** setting determines whether @@erpnet can create a user on the first sign-in. New provider records default to **Not Allowed**.
 
 | Setting | When there is no matching @@erpnet user |
 | --- | --- |
