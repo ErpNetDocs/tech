@@ -33,6 +33,23 @@ These rules apply when you create, change or reset an @@erpnet password. The str
 
 The policy follows the guidance in [NIST SP 800-63B-4, section 3.1.1](https://pages.nist.gov/800-63-4/sp800-63b.html#password) and the [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#implement-proper-password-strength-controls) on allowing passphrases and Unicode, screening common passwords and avoiding mandatory character combinations.
 
+### Sign-in rate limits
+
+If you see **Too many sign-in attempts** on the @@erpnet ID site, wait for the countdown to finish before trying your password again. If **Back to sign-in options** is available, you can select it to use a [passkey](passkeys.md) or an external provider.
+
+| Limit | When it applies |
+| --- | --- |
+| Account | After **five consecutive incorrect passwords**, you must wait **30 seconds**. Each further incorrect password increases the wait, up to **15 minutes**. Your username and confirmed email share the same limit. |
+| IP address | Too many password sign-in attempts from one IP address can temporarily affect everyone sharing it, for example in the same office. |
+| ID site | A high volume of password sign-in attempts across the site can temporarily affect all users. |
+
+If the limit applies only to your account, you can still sign in with a different account. Attempts blocked by the account limit do not extend the wait.
+
+A successful password sign-in or a password reset through **Account recovery** clears the failed attempts for your account. The IP address and site limits still apply.
+
+> [!NOTE]
+> If users on different networks share the same limit, check whether a reverse proxy or load balancer is passing the original client IP address to the ID site.
+
 ## External account linking
 
 When you select **Sign in with Microsoft** or **Sign in with Google** on your instance, @@erpnet first looks for a link to that account. Only active internal users and external community users can sign in.
@@ -59,6 +76,19 @@ A passkey belongs to an existing account. For external sign-in, **Auto Create Ac
 | Create Internal User | Creates an internal user in the provider's domain. |
 
 The requesting application's user-type restrictions still apply. Review the policy for each provider before enabling automatic account creation.
+
+### Registration rate limits
+
+When you use **Create new account** on the @@erpnet ID site, two limits apply.
+
+| Limit | When it applies |
+| --- | --- |
+| IP address | Too many registration attempts from one IP address can temporarily affect everyone sharing it. |
+| ID site | A high volume of registration attempts across the site can temporarily prevent new registrations. |
+
+Accepting an invitation is unaffected by these limits.
+
+If you see **Too many registration attempts**, wait a minute before trying again.
 
 ## Application integration
 

@@ -4,6 +4,8 @@ The rate limits in @@erpnet are a set of limits, related to the requests **per e
 
 Exceeding any type of limit will result in an HTTP response `429 - Too Many Requests`.
 
+The ID site applies separate limits to [password sign-in](../security/authentication/index.md#sign-in-rate-limits) and [account registration](../security/authentication/index.md#registration-rate-limits). The website settings below do not change these limits.
+
 ## Types
 
 "@@erpnet introduces several types of rate limits, each targeting a specific use case. These rate limits are summarized in the following table and described in more detail below.
