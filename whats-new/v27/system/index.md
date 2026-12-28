@@ -120,3 +120,9 @@ Next time, select **PIN, face or fingerprint** on the ID site.
 ![The passkey option on the sign-in page](../../../advanced/security/authentication/pictures/passkey-sign-in.svg)
 
 See [Sign in with a passkey](../../../advanced/security/authentication/passkeys.md) to set up a passkey, use it on another device or change when your browser asks for it.
+
+## 7. Password requirements
+
+You can now use a passphrase without having to mix letters, numbers and punctuation. New passwords must contain **12 to 128 characters**. @@erpnet rejects common passwords and predictable variations of your login.
+
+See [Password requirements](../../../advanced/security/authentication/index.md#passwords) for guidance on choosing a password.

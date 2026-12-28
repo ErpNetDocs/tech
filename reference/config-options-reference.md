@@ -167,12 +167,7 @@ The options set for the database are visible in the Configurations navigator and
 
 ## 28. Require strong passwords
 
-* a.Action: When this key has a value and this value is "1", strong password validation is performed. Strong password requirements are as follows:
-  * the password is at least 8 characters;
-  * the password contains characters from 3 out of 4 groups: small letters, capital letters, non-alphanumeric characters, numbers;
-  * the password does not contain the username;
-  * the password does not contain "123", "1234", "12345", "123456".
-* b.The user sets it manually
+**Obsolete in version 27.** @@name ignores this setting. The same [password requirements](../advanced/security/authentication/index.md#passwords) apply whenever you create, change or reset a password.
 
 ## 29. DisableAccountKeyPropertyDotCheck
 
