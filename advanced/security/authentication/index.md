@@ -12,9 +12,24 @@ The sign-in options on the @@erpnet ID site depend on your instance settings and
 
 Administrators can [set up Microsoft Entra ID](azuread.md) or [set up Google sign-in](google.md) for their instance.
 
+## External account linking
+
+When you select **Sign in with Microsoft** or **Sign in with Google** on your instance, @@erpnet first looks for a link to that account. Only active internal users and external community users can sign in.
+
+| Situation | What happens |
+| --- | --- |
+| Your account has no link yet. | @@erpnet looks for a user whose **Email** matches the address the provider supplies. The user's **Domain** must match the provider's domain or be blank. A successful match creates the link automatically. |
+| You sign in again, even on another device. | @@erpnet recognizes the linked account by its unique identifier from the provider. |
+| Your linked account's email address changes. | The link still works. Signing in does not update **Email** in @@erpnet. |
+| Your provider reassigns your old email address to another account. | The new account cannot use the address to take over your existing link. |
+| Your @@erpnet user is inactive. | Sign-in is denied, even if the account is linked. |
+| There is no link and no matching user. | The provider's [account creation settings](#account-creation) apply. |
+
+An @@erpnet user can have one Microsoft account and one Google account linked at the same time. Each external account can link to only one user on that instance.
+
 ## Account creation
 
-A passkey belongs to an existing account. For sign-in through an external provider, the provider's **Auto Create Account** setting determines whether @@erpnet can create a user on the first sign-in. New provider records default to **Not Allowed**.
+A passkey belongs to an existing account. For external sign-in, **Auto Create Account** determines whether @@erpnet can create a user when no match exists. The default for new providers is **Not Allowed**. You can still link an external account to an existing user with this setting.
 
 | Setting | When there is no matching @@erpnet user |
 | --- | --- |

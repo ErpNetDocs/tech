@@ -46,18 +46,28 @@ See Microsoft's instructions for [registering an application](https://learn.micr
    | --- | --- |
    | **Provider Name** | **Azure AD** (`AZUREAD`). This is the name used in the @@erpnet setup. |
    | **Client ID** | Paste the **Application (client) ID** from Microsoft Entra. |
-   | **Tenant ID** | Paste the **Directory (tenant) ID** from Microsoft Entra. |
+   | **Tenant ID** | Paste the **Directory (tenant) ID** from Microsoft Entra. @@erpnet requires the GUID. A tenant domain name such as `contoso.onmicrosoft.com` won't work. |
    | **Is Active** | Select this checkbox. |
 
    Leave **Client Secret** blank when adding the provider for Microsoft sign-in. For a new provider, keep **Auto Create Account** at **Not Allowed** if users should have an @@erpnet account before signing in. See [Account creation](index.md#account-creation).
 
 3. Save the record. Restart the @@erpnet ID site so it loads the new provider. If your hosting team manages the site, ask them to restart it.
 
+## Upgrading to version 27
+
+On the first successful Microsoft sign-in after the upgrade, @@erpnet automatically links the Microsoft account to the matching @@erpnet user. There is no separate confirmation step.
+
+> [!IMPORTANT]
+> The first match depends on the email address Microsoft supplies. If your organization has reassigned an address, check that it belongs to the intended @@erpnet user before that person signs in.
+
+On later sign-ins, @@erpnet uses the **Directory (tenant) ID** and the user's **Object ID** to recognize the Microsoft account, even if Microsoft returns a different email address or no address at all. See [External account linking](index.md#external-account-linking).
+
 ## Test sign-in
 
-1. Pick an active @@erpnet test user. Check that the user's **Email** matches their Microsoft account email and that their **Domain** is the default domain or is blank.
+1. Pick an active @@erpnet test user. For the first sign-in, check that the user's **Email** matches the address Microsoft supplies and that their **Domain** is the default domain or is blank.
 2. Open the @@webclientfull in a private browser window. Select **Sign in with Microsoft** and use the test user's Microsoft account.
 3. Confirm that the @@webclient opens under the expected @@erpnet user.
+4. Open **Provider Logins** on the user's record. For **Azure AD**, the **Provider Key** contains the tenant ID followed by the user's object ID, separated by a colon. Compare both values with Microsoft Entra.
 
 ## Troubleshooting
 
@@ -66,4 +76,5 @@ See Microsoft's instructions for [registering an application](https://learn.micr
 | **Sign in with Microsoft** is missing or disabled. | Check **Is Active**, confirm the provider is on the default domain, verify that the ID site was restarted, and check the instance's **SEC01** license. |
 | Microsoft reports a redirect URI mismatch. | Compare the address in the error with the **Web** redirect URI in Microsoft Entra. Check the host, the ID site path, and the final `/signin-aad`. |
 | Microsoft rejects the response type. | Check that **ID tokens** is enabled on the **Authentication** page. |
-| Microsoft sign-in succeeds, but @@erpnet says no active account is available. | Check the user's **Email**, **Domain**, and **Active** status. |
+| Microsoft sign-in succeeds, but @@erpnet says no active account is available. | Check the user's **Active** status and **Domain**. Review **Provider Logins** on the user record. If there is no Microsoft link, check that **Email** matches the address Microsoft supplies. |
+| A user can't sign in after you recreate their Microsoft account with the same email address. | The replacement account has a different **Object ID**. Verify the user's identity and [check the existing link](#test-sign-in) before changing it. |

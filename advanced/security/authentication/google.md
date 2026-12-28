@@ -58,11 +58,17 @@ See Google's instructions for [creating a web application client](https://develo
 
 3. Save the record. Restart the @@erpnet ID site so it loads the new provider. If your hosting team manages the site, ask them to restart it.
 
+## Account linking
+
+After the first successful match, @@erpnet recognizes the user by their Google account ID. The link still works if the email address changes on the same Google account. See [External account linking](index.md#external-account-linking).
+
+Google must verify the email address on every sign-in, including when the account is already linked. Use a Gmail address or a mailbox managed by Google Workspace.
+
 ## Test sign-in
 
 1. Pick an active @@erpnet test user. For the first sign-in, check that the user's **Email** matches their Google account email and that their **Domain** is the default domain or is blank.
 2. Open the @@webclientfull in a private browser window. Select **Sign in with Google** and use the test user's Google account.
-3. Confirm that the @@webclient opens under the expected @@erpnet user. @@erpnet remembers the Google account after the first successful match.
+3. Confirm that the @@webclient opens under the expected @@erpnet user.
 
 Use the same Google **Web application** registration for @@winclientfull versions that open Google sign-in in the system browser.
 
@@ -80,4 +86,5 @@ If your users sign in through **Global ERP.net**, its administrator sets up Goog
 | Google reports `redirect_uri_mismatch`. | Compare the address in the error with the **Authorized redirect URIs** on the Google client. Check the host, the ID site path, and the final `/signin-google`. |
 | Google says the account is outside the organization. | Check **Audience**. Use an account in the project's Workspace organization when the audience is **Internal**. |
 | @@erpnet says Google could not verify ownership of the email address. | Use a verified `@gmail.com` address or a mailbox managed by Google Workspace. @@erpnet requires Google to confirm who controls the mailbox. |
-| Google sign-in succeeds, but @@erpnet says no active account is available. | Check the user's **Email**, **Domain**, and **Active** status. |
+| Google sign-in succeeds, but @@erpnet says no active account is available. | Check the user's **Active** status and **Domain**. If the user has no Google link in **Provider Logins**, check that **Email** matches the verified Google address. |
+| A user can't sign in with a replacement Google Workspace account that has the same email address. | The replacement account has a different Google account ID. Verify the user's identity and review the existing Google link in **Provider Logins** before changing it. |
