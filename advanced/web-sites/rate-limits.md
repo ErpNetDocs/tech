@@ -30,9 +30,11 @@ The default session RPM rate limit is set to 600, allowing up to 600 requests pe
 
 ### SessionConcurrentRequests
 
-Session concurrent requests is a rate limit that restricts the number of simultaneous API requests within a single session. The default limit is set to 1, allowing only one request at a time during a session.
+`SessionConcurrentRequests` sets how many HTTP requests each Domain API session can process at once. The default is **1**.
 
-If the concurrency limit is reached, an internal queue with a size of 5 is used to hold additional requests. If the queue is full, all further requests will immediately return a 429 - Too Many Requests response.
+Starting with ERP.net **27.1.2.49**, each session has its own queue for **5 additional requests**. When the session reaches its running limit, new requests wait in the order they arrive. Once the queue is full, the next request receives **HTTP 429 (Too Many Requests)**. Earlier 27.1 builds returned HTTP 429 as soon as the running limit was reached.
+
+With the default settings, 1 request runs, 5 wait, and the 7th receives HTTP 429. Setting `SessionConcurrentRequests` to 2 lets 2 requests run while 5 wait, so the 8th receives HTTP 429. The queue size is fixed.
 
 ### SessionConcurrentTransactions
 
@@ -69,7 +71,7 @@ The rate limits settings are expressed by a JSON object in a specific format. He
 }
 ```
 
-The example explicitly allows 10 open transactions per session, including on versions before 27.1.1.96. Use a positive integer for `SessionConcurrentTransactions`. If this setting is omitted, the website uses the default for its ERP.net version.
+This example lets each session process 1 request at a time and keep 10 transactions open, including on versions before 27.1.1.96. Use positive integers for both settings. Omit either setting to use the default for the installed ERP.net version.
 
 > [!NOTE]
 > 
