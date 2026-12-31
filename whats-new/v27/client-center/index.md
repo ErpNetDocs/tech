@@ -34,6 +34,18 @@ For example, a retail chain can manage its orders and payments at company level,
 
 For configuration details and an example, see [Primary and ship-to customers](../../../modules/crm/clientcenter/index.md#primary-and-ship-to-customers).
 
+### 2. Create a New Order from an Existing Order
+
+In v.27, customers can use an existing order as a starting point for a repeat order. Open the [order details](../../../modules/crm/clientcenter/orders/orders.md#order-document) and select **Actions** > **Create copy**. This creates a separate draft that customers can review and edit in [New Order](../../../modules/crm/clientcenter/orders/new-order.md) before placing it. The original order is unchanged.
+
+If another draft already exists for the same customer and Client Center distribution channel, the **Unfinished order found** dialog offers three choices:
+
+- **Open order** opens the existing draft for review and editing.
+- **Create copy** creates a separate draft from the order being viewed and leaves the existing draft unchanged.
+- **Cancel** closes the dialog without making changes.
+
+For example, a restaurant that orders 12 cases of sparkling water each week can copy last week's order, change the quantity to 15 for a busy weekend, and place the new order without re-entering the product.
+
 ## Other features
 
 ### 1. Order visibility before release
