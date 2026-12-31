@@ -38,6 +38,8 @@ For configuration details and an example, see [Primary and ship-to customers](..
 
 In v.27, customers can use an existing order as a starting point for a repeat order. Open the [order details](../../../modules/crm/clientcenter/orders/orders.md#order-document) and select **Actions** > **Create copy**. This creates a separate draft that customers can review and edit in [New Order](../../../modules/crm/clientcenter/orders/new-order.md) before placing it. The original order is unchanged.
 
+<p><img src="pictures/create-copy-order-action.png" alt="The Create copy option in the Actions menu of an order in Client Center" style="max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d9dee5; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);"></p>
+
 If another draft already exists for the same customer and Client Center distribution channel, the **Unfinished order found** dialog offers three choices:
 
 - **Open order** opens the existing draft for review and editing.
